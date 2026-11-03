@@ -6,12 +6,12 @@ interface DialogSelectProps
 {
     isOpen: boolean;
     children?: React.ReactNode;
-    intro: string;
+    title: string;
     onSave: () => void;
     onCancel: () => void;
 }
 
-const DialogSelect = ({isOpen, intro, children = null, onSave, onCancel}: DialogSelectProps) =>
+const DialogSelect = ({isOpen, title, children = null, onSave, onCancel}: DialogSelectProps) =>
 {
     const { t } = useTranslation();
     const dialogRef = useRef<HTMLDialogElement>(null);
@@ -28,7 +28,7 @@ const DialogSelect = ({isOpen, intro, children = null, onSave, onCancel}: Dialog
     return (
         <dialog ref={dialogRef}>
             {/* Title */}
-            <h4>{intro}</h4><hr />
+            <h4>{title}</h4><hr />
             
             {/* Content */}
             <div>{children}</div><hr />

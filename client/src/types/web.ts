@@ -1,54 +1,57 @@
+/* <a code={content}> */
 interface AttributeList
 {
     code: string;
     content?: string;
 }
 
+/* 
+html:   <code [attributes]>{children}</code>
+others: layouts, forms or components
+*/
 interface PageElement
 {
     id: string;
     type: "html" | "component" | "form" | "layout";
-    code?: string; // Only html
-    attributes: AttributeList[]; // Only html
-    children?: string | number | (PageElement | number)[];
-    ref?: string; // Component, form or layout
+    // Others (component, form, layout)
+    ref?: string;
+    // Only html
+    code?: string;
+    attributes?: AttributeList[];
+    children?: string | number | PageElement[];
 }
 
 export interface PagesList
 {
-    id: string;
-    title: string;
     name: string;
+    title: string;
     path: string;
-    content: PageElement[];
-    styles: string[];
-    scripts: string[];
+    content?: PageElement[];
+    styles?: string[];
+    scripts?: string[];
 }
 
 export interface LayoutsList
 {
-    id: string;
     name: string;
     type: "header" | "footer";
-    content: PageElement[];
-    styles: string[];
-    scripts: string[];
+    content?: PageElement[];
+    styles?: string[];
+    scripts?: string[];
 }
 
 export interface ComponentsList
 {
-    id: string;
     name: string;
-    content: PageElement[];
-    styles: string[];
-    scripts: string[];
+    content?: PageElement[];
+    styles?: string[];
+    scripts?: string[];
 }
 
 export interface FormsList
 {
-    id: string;
     name: string;
-    content: PageElement[];
-    styles: string[];
-    scripts: string[];
+    content?: PageElement[];
+    styles?: string[];
+    scripts?: string[];
 }

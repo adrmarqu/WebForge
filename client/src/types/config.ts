@@ -1,13 +1,19 @@
 interface NumberType
 {
     nbr: number;
-    type?: string;
+    ext?: string;
 }
 
 interface LangState
 {
-    lang: string;
-    lang_list: string[];
+    default: string;
+    langs: string[];
+}
+
+interface TypoState
+{
+    name: string;
+    weight: number;
 }
 
 export interface WebConfig
@@ -16,11 +22,12 @@ export interface WebConfig
     prefix?: string;
     sufix?: string;
 
+    max_width: NumberType;
     padding: NumberType;
-    bg?: number | string;
-    typo_primary: number;
-    typo_seconadry: number;
-    typo_special: number;
+    bg: string;
+    typo_primary: TypoState;
+    typo_secondary: TypoState;
+    typo_special: TypoState;
 
     lang: LangState;
 }
@@ -29,8 +36,8 @@ export interface WebData
 {
     name: string;
     template: string;
-    version: number;
+    version: string;
 
-    creation: Date;
-    last: Date;
+    creation: Date | string;
+    last: Date | string;
 }

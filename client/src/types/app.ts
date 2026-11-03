@@ -3,7 +3,7 @@ import type { FormsList, ComponentsList, LayoutsList, PagesList } from "./web";
 
 export interface TyposList
 {
-    id: string;
+    name: string;
     typo: string;
 }
 
@@ -11,14 +11,15 @@ interface ColorState
 {
     id: string;
     color: string;
-    hover: string;
+    hover?: string;
 }
 
 export interface ColorPalette
 {
     id: string;
+    type: "bg" | "text" | "state" | "other";
     color: ColorState;
-    dark_color: ColorState;
+    dark_color?: ColorState;
 }
 
 export interface AppState
