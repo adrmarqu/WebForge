@@ -1,0 +1,13 @@
+#header-dash
+{
+    display: flex;
+
+    flex-direction: row;
+    justify-content: space-between;
+
+    #dropdown-admin
+    {
+        display: flex;
+        flex-direction: column;
+    }
+}

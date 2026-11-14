@@ -7,6 +7,16 @@ export default
         dialog_make: "Configuración del Makefile"
     },
 
+    header:
+    {
+        dash:
+        {
+            hi: "Hola, ",
+            profile: "Ajustes",
+            logout: "Cerrar sesión"
+        }
+    },
+
     nav:
     {
         dash:

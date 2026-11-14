@@ -1,8 +1,10 @@
 export const PATH =
 {
     HOME: '/',
+
     LOGIN: '/admin/login',
-    
+    PROFILE: '/admin/profile',
+
     DASHBOARD: '/dashboard/welcome',
     STATS: '/dashboard/stats',
     UPDATE: '/dashboard/updates',
