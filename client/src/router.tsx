@@ -109,8 +109,8 @@ export const router = createBrowserRouter(
 
                     /* Colors and typos */
                     { path: 'colors', element: <ColorsView /> },
-                    { path: 'colors/edit', element: <ColorEditView /> },
-                    { path: 'colors/new', element: <ColorEditView /> },
+                    { path: 'edit-color', element: <ColorEditView /> },
+                    { path: 'new-color', element: <ColorEditView /> },
                     { path: 'typography', element: <TypographyView /> },
 
                     /* Main */
@@ -121,9 +121,9 @@ export const router = createBrowserRouter(
 
                     /* Media */
                     { path: 'media', element: <MediaView /> },
-                    { path: 'media/upload', element: <MediaUploadView /> },
+                    { path: 'upload', element: <MediaUploadView /> },
                     { path: 'icons', element: <IconsView /> },
-                    { path: 'icons/upload', element: <IconUploadView /> },
+                    { path: 'upload-icons', element: <IconUploadView /> },
 
                     /* Admin */
                     {
@@ -148,6 +148,7 @@ export const router = createBrowserRouter(
 
                     /* Projects */
                     { path: 'save', element: <SaveView /> },
+                    { path: 'download', element: <SaveView /> },
                     { path: 'export', element: <ExportView /> },
                     { path: 'import', element: <ImportView /> },
                     { path: 'project', element: <ProjectView /> },

@@ -32,3 +32,7 @@ toast.info(string msg);      // Blue
 toast.success(string msg);   // Green
 toast.error(string msg);     // Red
 toast.warning(string msg);   // Yellow
+
+# BBDD
+- Neon
+- Cloudinary: For images

@@ -1,5 +1,5 @@
 import i18next from "i18next";
-import type { AppState } from "../types/app";
+import type { AppState } from "../store/types/app";
 
 interface TemplateModule
 {

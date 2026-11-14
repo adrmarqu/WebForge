@@ -7,6 +7,72 @@ export default
         dialog_make: "Configuración del Makefile"
     },
 
+    nav:
+    {
+        dash:
+        {
+            title: "Panel",
+            welcome: "Bienvenido",
+            stats: "Estadisticas",
+            updates: "Actualizaciones"
+        },
+        general:
+        {
+            title: "General",
+            website: "Sitio web",
+            config: "Configuración",
+            lang: "Idiomas"
+        },
+        colors:
+        {
+            title: "Colores"
+        },
+        typo:
+        {
+            title: "Tipografia"
+        },
+        pages:
+        {
+            title: "Páginas"
+        },
+        layouts:
+        {
+            title: "Estructuras"
+        },
+        forms:
+        {
+            title: "Formularios"
+        },
+        components:
+        {
+            title: "Componentes"
+        },
+        media:
+        {
+            title: "Media",
+            list: "Galeria de imagenes",
+            add: "Añadir imagenes"
+        },
+        icons:
+        {
+            title: "Iconos",
+            list: "Galeria de iconos",
+            add: "Añadir icono"
+        },
+        admin:
+        {
+            title: "Admin"
+        },
+        project:
+        {
+            title: "Project",
+            save: "Guardar",
+            download: "Descargar",
+            export: "Exportar",
+            import: "Importar"
+        }
+    },
+
     btn:
     {
         home:

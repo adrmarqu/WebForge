@@ -1,0 +1,36 @@
+$sm-width: 16px;
+$sm-height: 16px;
+
+$md-width: 24px;
+$md-height: 24px;
+
+$lg-width: 32px;
+$lg-height: 32px;
+
+.app-icon
+{
+    display: inline-block;
+    object-fit: contain;
+    flex-shrink: 0;
+
+    /* Small */
+    &.sm
+    {
+        width: $sm-width;
+        height: $sm-height;
+    }
+
+    /* Middle */
+    &.md
+    {
+        width: $md-width;
+        height: $md-height;
+    }
+
+    /* Large */
+    &.lg
+    {
+        width: $lg-width;
+        height: $lg-height;
+    }
+}
