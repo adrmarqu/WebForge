@@ -9,7 +9,7 @@ import './Header.scss';
 
 const HeaderDash = () =>
 {
-    const { t, lang, changeLanguage } = useTranslation();
+    const { t } = useTranslation();
 
     const favicon = useAppStore((state) => state.config.favicon);
     const webName = useAppStore((state) => state.website.name);

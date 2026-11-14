@@ -1,4 +1,4 @@
-import i18next from "i18next";
+import { t } from "../i18n/useTranslation";
 import type { AppState } from "../store/types/app";
 
 interface TemplateModule
@@ -31,7 +31,7 @@ export const templatesList = Object.entries(templateFiles).map(([path, module]) 
 
     return {
         id: tplId,
-        name: i18next.t(`templates.${tplId}`) || data.meta?.name || tplId,
+        name: t(`templates.${tplId}`) || data.meta?.name || tplId,
         image: data.meta?.image || '/thumbnails/templates/blank.webp'
     };
 });
