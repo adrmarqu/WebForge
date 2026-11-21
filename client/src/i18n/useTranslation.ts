@@ -1,8 +1,8 @@
 import { useState } from "react";
-import es from "./locales/es";
-import en from "./locales/en";
+import { es } from "./locales/es";
+import { en } from "./locales/en";
 
-const translations = {en, es};
+const translations = { en, es };
 export type Language = 'en' | 'es';
 
 let currentLang: Language = 'es';

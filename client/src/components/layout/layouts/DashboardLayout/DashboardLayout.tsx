@@ -8,8 +8,8 @@ const DashboardLayout = () =>
 {
     return (
     <>
-        <HeaderDash />
-        <DashboardNav />
+        <HeaderDash/>
+        <DashboardNav/>
         <main>
             <Outlet />
         </main>

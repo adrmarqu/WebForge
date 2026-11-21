@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from "../../i18n/useTranslation";
 import { NavLink, useLocation } from 'react-router-dom';
 import { PATH } from "../../routes";
+import { useAuthStore } from '../../store/useAuthStore';
 
 interface SubItem
 {
@@ -66,6 +67,8 @@ const DashboardNav = () =>
     const { t } = useTranslation();
     const { pathname } = useLocation();
 
+    const login = useAuthStore((state) => state.username) || false;
+
     /* Open sections */
     const getCurrentActiveSection = (): string | null =>
     {    
@@ -83,6 +86,8 @@ const DashboardNav = () =>
         if (isKey(PATH.FORM)) return "forms";
         if (isKey(PATH.SAVE, PATH.DOWNLOAD, PATH.EXPORT, PATH.IMPORT)) 
             return "project";
+        if (isKey(PATH.ADMIN, PATH.ADMIN_TPL, PATH.ADMIN_PAGE, PATH.ADMIN_LAYOUT, PATH.ADMIN_FORM, PATH.ADMIN_COM, PATH.ADMIN_MEDIA, PATH.ADMIN_ICON)) 
+            return "admin";
         return null;
     };
 
@@ -145,6 +150,26 @@ const DashboardNav = () =>
                 { url: PATH.LANG, label: t('nav.general.lang') },
             ]}
         />
+        {/* Admin */}
+        {login && (
+        <NavSection 
+            title={t('nav.admin.title')}
+            isOpen={openSections.includes("admin")}
+            isCurrent={currentActiveKey === "admin"}
+            onToggle={() => handleToggle("admin")}
+            items={
+            [
+                { url: PATH.ADMIN, label: t('nav.admin.profile') },
+                { url: PATH.ADMIN_TPL, label: t('nav.admin.tpl') },
+                { url: PATH.ADMIN_PAGE, label: t('nav.admin.pages') },
+                { url: PATH.ADMIN_LAYOUT, label: t('nav.admin.layouts') },
+                { url: PATH.ADMIN_COM, label: t('nav.admin.com') },
+                { url: PATH.ADMIN_FORM, label: t('nav.admin.forms') },
+                { url: PATH.ADMIN_MEDIA, label: t('nav.admin.media') },
+                { url: PATH.ADMIN_ICON, label: t('nav.admin.icon') },
+            ]}
+        />
+        )}
         {/* Colors */}
         <NavSection 
             url={PATH.COLOR} 

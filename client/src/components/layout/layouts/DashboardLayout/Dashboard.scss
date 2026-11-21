@@ -1,10 +1,56 @@
-/* Header */
-$header-height: 30px;
+/***************+ 
+Header 
+****************/
+$header-height: 25px;
+$header-size: 0.8rem;
+$separator-width: 1px;
+$separator-height: 60%;
+$separator-margin-right: 0.25rem;
 
-/* nav */
+/* Header colors */
+$header-bg-color: var(--bg-nav);
+$header-text-color: var(--text-nav);
+$header-hover-color: var(--text-nav-sub);
+
+$header-a-color: var(--text-nav-sub);
+$header-a-hover-color: var(--text-nav-active);
+$header-a-bg-hover: var(--bg-nav-hover);
+
+/* Header left part */
+$left-a-gap: 0.4rem;
+$left-a-padding: 0 0.65rem;
+
+/* Header right part */
+$right-btn-padding: 0 0.75rem;
+$right-btn-size: 1rem;
+
+$drop-min-width: 160px;
+$drop-padding: 0.25rem 0;
+$drop-width-sons: 100%;
+$drop-padding-sons: 0.4rem 0.85rem;
+
+/***************+ 
+Nav
+****************/
 $nav-width: 200px;
 $nav-height: calc(100vh - $header-height);
 $nav-padding: 0.25rem 0 3rem 0;
+
+/* Nav colors */
+$nav-bg-color: var(--bg-nav);
+$nav-text-color: var(--text-nav);
+$nav-title-color: var(--text-nav);
+
+$nav-hover-bg-color: var(--bg-nav-hover);
+$nav-hover-text-color: var(--text-nav-hover);
+
+$nav-selected-bg-color: var(--bg-nav-active);
+$nav-selected-text-color: var(--text-nav-active);
+
+$item-list-bg-color: var(--bg-nav-list);
+$link-text-color: var(--text-nav-sub);
+$link-text-hover: var(--text-nav-hover);
+$link-active-color: var(--text-nav-sub-active);
 
 /* ul */
 $list-gap: 0.15rem;
@@ -27,7 +73,124 @@ $items-font-size: 0.92rem;
 
 #header-dash
 {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+
     height: $header-height;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background-color: $header-bg-color;
+    color: $header-text-color;
+    font-size: $header-size;
+
+    /* Left group: logo + site link */
+    .header-left
+    {
+        display: flex;
+        align-items: stretch;
+
+        /* Shared link style */
+        a
+        {
+            display: flex;
+            align-items: center;
+            gap: $left-a-gap;
+            padding: $left-a-padding;
+
+            color: $header-a-color;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color 0.1s ease, background-color 0.1s ease;
+
+            &:hover
+            {
+                color: $header-a-hover-color;
+                background-color: $header-a-bg-hover;
+            }
+        }
+
+        /* Separator */
+        .header-site::before
+        {
+            content: '';
+            display: block;
+            width: $separator-width;
+            height: $separator-height;
+            background-color: $header-a-hover-color;
+            margin-right: $separator-margin-right;
+        }
+    }
+
+    /* Right group: admin dropdown */
+    .header-right
+    {
+        position: relative;
+        display: flex;
+        align-items: stretch;
+
+        /* Trigger button */
+        > button
+        {
+            display: flex;
+            align-items: center;
+            padding: $right-btn-padding;
+
+            font-size: $right-btn-size;
+            color: $header-a-color;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.1s ease, background-color 0.1s ease;
+
+            &:hover
+            {
+                color: $header-a-hover-color;
+                background-color: $header-a-bg-hover;
+            }
+        }
+
+        #dropdown-admin
+        {
+            position: absolute;
+            top: 100%;
+            right: 0;
+
+            display: flex;
+            flex-direction: column;
+
+            min-width: $drop-min-width;
+            padding: $drop-padding;
+            background-color: var(--bg-nav-hover);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+
+            a, button
+            {
+                display: flex;
+                align-items: center;
+                width: $drop-width-sons;
+                padding: $drop-padding-sons;
+
+                font-size: $right-btn-size;
+                color: $header-a-color;
+                text-align: left;
+                text-decoration: none;
+                background: none;
+                border: none;
+                cursor: pointer;
+                transition: color 0.1s ease, background-color 0.1s ease;
+
+                &:hover
+                {
+                    background-color: $nav-selected-bg-color;
+                    color: $nav-selected-text-color;
+                }
+            }
+        }
+    }
 }
 
 #nav-dashboard
@@ -47,8 +210,8 @@ $items-font-size: 0.92rem;
     &::-webkit-scrollbar { display: none; }
 
     /* Colors */
-    background-color: var(--bg-nav);
-    color: var(--text-nav);
+    background-color: $nav-bg-color;
+    color: $nav-text-color;
 
     /* List of sections */
     > ul
@@ -75,7 +238,7 @@ $items-font-size: 0.92rem;
             cursor: pointer;
             user-select: none;
 
-            color: var(--text-nav);
+            color: $nav-title-color;
 
             transition: background-color 0.15s ease, color 0.15s ease;
             
@@ -85,8 +248,8 @@ $items-font-size: 0.92rem;
             {
                 &.has-items:hover
                 {
-                    background-color: var(--bg-nav-hover);
-                    color: var(--text-nav-hover);
+                    background-color: $nav-hover-bg-color;
+                    color: $nav-hover-text-color;
                 }
             }
 
@@ -104,7 +267,7 @@ $items-font-size: 0.92rem;
         /* List of items (closed) */
         .sub-items
         {
-            background-color: var(--bg-nav-list);
+            background-color: $item-list-bg-color;
             overflow: hidden;
 
             opacity: 0;
@@ -117,16 +280,16 @@ $items-font-size: 0.92rem;
                 display: blocks;
                 padding: $items-padding;
                 font-size: $items-font-size;
-                color: var(--text-nav-sub);
+                color: $link-text-color;
                 transition: color 0.15s ease;
 
                 /* Item hover */
-                &:hover { color: var(--text-nav-hover); }
+                &:hover { color: $link-text-hover; }
 
                 /* Current item */
                 &.active
                 {
-                    color: var(--text-nav-sub-active);
+                    color: $link-active-color;
                     font-weight: $item-active-weight;
                 }
             }
@@ -152,8 +315,8 @@ $items-font-size: 0.92rem;
                 font-weight: $title-weight-current;
                 cursor: default;
 
-                background-color: var(--bg-nav-active);
-                color: var(--text-nav-active);
+                background-color: $nav-selected-bg-color;
+                color: $nav-selected-text-color;
             }
         }
     }

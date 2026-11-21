@@ -7,7 +7,7 @@ interface IconProps
     size?: "sm" | "md" | "lg";
 };
 
-const Icon = ({src, alt = "Logo", size = "sm"}: IconProps) =>
+const Icon = ({src, alt = "Logo", size = "md"}: IconProps) =>
 {
     return <img
                 src={src} 

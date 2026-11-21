@@ -31,7 +31,7 @@ export const templatesList = Object.entries(templateFiles).map(([path, module]) 
 
     return {
         id: tplId,
-        name: t(`templates.${tplId}`) || data.meta?.name || tplId,
+        name: t(`dialog.templates.${tplId}`) || data.meta?.name || tplId,
         image: data.meta?.image || '/thumbnails/templates/blank.webp'
     };
 });

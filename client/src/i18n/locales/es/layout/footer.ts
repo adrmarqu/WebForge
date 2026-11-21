@@ -1,0 +1,5 @@
+/* Footer */
+export const footer =
+{
+    
+}

@@ -16,7 +16,7 @@ const HomeView = () =>
     const navigate = useNavigate();
     const inputRef = useRef<HTMLInputElement>(null);
     const storeData = useAppStore(); // Debug
-    const { loadProjectData, clearProjectData } = useAppStore();
+    const { loadTemplate } = useAppStore();
 
     const [tpl, setTpl] = useState<string | null>(null);
     const [isSelectOpen, setIsSelectOpen] = useState<boolean>(false);
@@ -30,6 +30,8 @@ const HomeView = () =>
     
     const isStoreData = false;
 
+    const blank = getTemplate("blank");
+
     /* New tpl */
     const openSelect = (): void =>
     {
@@ -39,7 +41,7 @@ const HomeView = () =>
     const closeSelect = (): void => setIsSelectOpen(false);
     const saveSelect = (): void =>
     {
-        clearProjectData();
+        if (blank) loadTemplate(blank);
 
         closeSelect();
         setNewError(null);
@@ -53,7 +55,7 @@ const HomeView = () =>
             return ;
         }
         
-        loadProjectData(templateData);
+        loadTemplate(templateData);
         goDashboard();
     };
 
@@ -107,7 +109,7 @@ const HomeView = () =>
 
         {/* Config button */}
         <Button onClick={openConfig} variant="special">
-                {t('btn.home.makefile')}
+            {t('btn.home.makefile')}
         </Button>
         <span>{configError}</span>
 

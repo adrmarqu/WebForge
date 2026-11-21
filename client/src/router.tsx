@@ -40,7 +40,9 @@ import IconsView from "./views/Dashboard/media/Icons/Icons";
 import IconUploadView from "./views/Dashboard/media/Icons/Upload";
 
 /* Dashboard Admin */
+import AdminProfileView from "./views/Dashboard/admin/Profile/Profile";
 import AdminTemplatesView from "./views/Dashboard/admin/Templates/Templates";
+import AdminPagesView from "./views/Dashboard/admin/Pages/Pages";
 import AdminColorsView from "./views/Dashboard/admin/Colors/Colors";
 import AdminComponentsView from "./views/Dashboard/admin/Components/Components";
 import AdminFormsView from "./views/Dashboard/admin/Forms/Forms";
@@ -133,7 +135,9 @@ export const router = createBrowserRouter(
                             /* Redirection */
                             { index: true, element: <Navigate to="/dashboard/admin/templates" replace /> },
 
+                            { path: 'profile', element: <AdminProfileView /> },
                             { path: 'templates', element: <AdminTemplatesView /> },
+                            { path: 'pages', element: <AdminPagesView /> },
                             { path: 'layouts', element: <AdminLayoutsView /> },
                             { path: 'colors', element: <AdminColorsView /> },
                             { path: 'media', element: <AdminMediaView /> },
