@@ -71,6 +71,12 @@ $item-active-weight: 600;
 $items-padding: 0.45rem 1.25rem 0.45rem 2rem;
 $items-font-size: 0.92rem;
 
+#dashboard-container
+{
+    display: flex;
+    flex-direction: row;
+}
+
 #header-dash
 {
     display: flex;
@@ -193,6 +199,13 @@ $items-font-size: 0.92rem;
     }
 }
 
+/* Scroll y */
+.scroll
+{
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+}
+
 #nav-dashboard
 {
     width: $nav-width;
@@ -202,8 +215,7 @@ $items-font-size: 0.92rem;
     /* Position sticky */
     position: sticky;
     top: 0;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
+
     /* Hide scrollbar */
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -320,4 +332,10 @@ $items-font-size: 0.92rem;
             }
         }
     }
+}
+
+#dashboard
+{
+    flex: 1;
+    height: $nav-height;
 }

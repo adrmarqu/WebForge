@@ -123,7 +123,7 @@ const DashboardNav = () =>
     };
 
     return (
-    <nav id='nav-dashboard'><ul>
+    <nav id='nav-dashboard' className='scroll'><ul>
         {/* Dashboard */}
         <NavSection
             title={t('nav.dash.title')}
@@ -133,8 +133,8 @@ const DashboardNav = () =>
             items={
             [
                 { url: PATH.DASHBOARD, label: t('nav.dash.welcome') },
-                { url: PATH.STATS, label: t('nav.dash.stats') },
                 { url: PATH.UPDATE, label: t('nav.dash.updates') },
+                { url: PATH.STATS, label: t('nav.dash.stats') },
             ]}
         />
         {/* General */}

@@ -3,7 +3,8 @@ import { profile } from "./admin/profile";
 import { btn, dialog } from "./common";
 import { builders } from "./dash/builders";
 import { decoration } from "./dash/decoration";
-import { general } from "./dash/general";
+import { stats, updates, welcome } from "./dash/panel";
+import { general, langs, website } from "./dash/general";
 import { media } from "./dash/media";
 import { nav } from "./dash/nav";
 import { project } from "./dash/project";
@@ -30,7 +31,12 @@ export const es =
     /* Dashboard */
     nav,
     decoration,
+    welcome,
+    updates,
+    stats,
     general,
+    website,
+    langs,
     builders,
     media,
     project,

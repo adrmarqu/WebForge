@@ -9,10 +9,12 @@ const DashboardLayout = () =>
     return (
     <>
         <HeaderDash/>
-        <DashboardNav/>
-        <main>
-            <Outlet />
-        </main>
+        <div id="dashboard-container">
+            <DashboardNav/>
+            <main id="dashboard" className="scroll">
+                <Outlet />
+            </main>
+        </div>
     </>
     );
 };
