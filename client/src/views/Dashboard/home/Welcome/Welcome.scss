@@ -1,9 +1,215 @@
+$welcome-max-width: 1050px;
+$welcome-padding: 2rem 2.5rem 3.5rem;
+$welcome-gap: 2rem;
+$welcome-gap-small: 1.5rem;
+
+$guide-gap: 1.25rem;
+$guide-list-gap: 0.75rem;
+$guide-trigger-gap: 1rem;
+$guide-body-gap: 1.15rem;
+$guide-sub-gap: 0.6rem;
+$guide-ul-gap: 0.5rem;
+
+$card-bg: var(--bg-card);
+$card-border: var(--border-card);
+$card-border-hover: var(--border-card-hover);
+$card-radius: 10px;
+$section-radius: 8px;
+
+$text-muted: var(--text-muted);
+$accent-color: var(--bg-nav-active);
+$accent-soft: var(--accent-soft);
+$accent-dot: var(--text-nav-hover);
+
+// Welcome container
 #welcome
 {
+    max-width: $welcome-max-width;
+    margin: 0 auto;
+    padding: $welcome-padding;
 
+    display: flex;
+    flex-direction: column;
+    gap: $welcome-gap;
 }
 
+// Header
+#welcome-header
+{
+    padding: 2rem 2.25rem;
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-gradient-end) 100%);
+    border: 1px solid $card-border;
+    border-left: 4px solid $accent-color;
+    border-radius: $card-radius;
+    box-shadow: 0 2px 8px var(--shadow-card);
+
+    h1 { margin-bottom: 0.65rem; }
+    .welcome-intro { max-width: 78ch; }
+}
+
+// Guide
 #guide
 {
-    
+    display: flex;
+    flex-direction: column;
+    gap: $guide-gap;
+
+    // Guide Introduction
+    .guide-header
+    {
+        h2 { margin-bottom: 0.3rem; }
+        p { color: $text-muted; }
+    }
+
+    // Sections container
+    .guide-list
+    {
+        display: flex;
+        flex-direction: column;
+        gap: $guide-list-gap;
+    }
+
+    // Section
+    .guide-section
+    {
+        background-color: $card-bg;
+        border: 1px solid $card-border;
+        border-radius: $section-radius;
+        overflow: hidden;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover { border-color: $card-border-hover; }
+
+        &.is-open
+        {
+            border-color: $accent-color;
+            box-shadow: 0 4px 12px var(--shadow-accent);
+        }
+
+        // Section buttons
+        .section-trigger
+        {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: $guide-trigger-gap;
+
+            padding: 1rem 1.35rem;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+
+            &:hover { background-color: var(--bg-hover-soft); }
+
+            h3 { transition: color 0.15s ease; }
+
+            .arrow
+            {
+                font-size: 0.75rem;
+                color: $text-muted;
+                transition: transform 0.2s ease, color 0.15s ease;
+            }
+        }
+
+        // Button opened
+        &.is-open .section-trigger
+        {
+            background-color: $accent-soft;
+            border-bottom: 1px solid $card-border;
+
+            h3 { color: $accent-color; }
+
+            .arrow
+            {
+                transform: rotate(180deg);
+                color: $accent-color;
+            }
+        }
+
+        // Section content
+        .section-body
+        {
+            padding: 1.25rem 1.35rem 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: $guide-body-gap;
+
+            .section-intro
+            {
+                color: var(--text-tertiary);
+                padding-bottom: 0.85rem;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+
+            // Section paragraphs container
+            .sub-list
+            {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: $guide-trigger-gap;
+            }
+        }
+
+        // Section paragraph
+        .sub
+        {
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border-sub);
+            border-radius: 6px;
+            padding: 1rem 1.15rem;
+
+            display: flex;
+            flex-direction: column;
+            gap: $guide-sub-gap;
+
+            h4 { color: $accent-color; }
+
+            ul
+            {
+                display: flex;
+                flex-direction: column;
+                gap: $guide-ul-gap;
+            }
+
+            li
+            {
+                position: relative;
+                padding-left: 0.95rem;
+
+                &::before
+                {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 0.55rem;
+                    width: 5px;
+                    height: 5px;
+                    border-radius: 50%;
+                    background-color: $accent-dot;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px)
+{
+    #welcome
+    {
+        padding: 1.25rem 1rem 2.5rem;
+        gap: $welcome-gap-small;
+    }
+
+    #welcome-header { padding: 1.35rem 1.25rem; }
+
+    #guide
+    {
+        .guide-section .section-body .sub-list
+        {
+            grid-template-columns: 1fr;
+        }
+    }
 }

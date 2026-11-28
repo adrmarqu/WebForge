@@ -10,4 +10,27 @@
     --text-nav-active: #ffffff;
     --text-nav-sub: rgba(240, 240, 241, 0.7);
     --text-nav-sub-active: #ffffff;
+
+    /* Surface & Card */
+    --bg-card: #ffffff;
+    --bg-card-gradient-end: #f6f8fa;
+    --bg-hover-soft: #f6f7f7;
+    --bg-sub: #f9fafb;
+
+    /* Borders */
+    --border-card: #dcdcde;
+    --border-card-hover: #b5bcc2;
+    --border-subtle: #f0f0f1;
+    --border-sub: #eaecf0;
+
+    /* Text */
+    --text-primary: #1d2327;
+    --text-secondary: #50575e;
+    --text-tertiary: #3c434a;
+    --text-muted: #646970;
+
+    /* Accent & Shadows */
+    --accent-soft: #f0f6fc;
+    --shadow-card: rgba(0, 0, 0, 0.04);
+    --shadow-accent: rgba(34, 113, 177, 0.08);
 }

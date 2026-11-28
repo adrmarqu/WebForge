@@ -5,34 +5,34 @@ export const welcome =
     intro: "Tu espacio de trabajo visual para diseñar, estructurar y exportar interfaces frontend listas para usar. Crea desde piezas aisladas hasta proyectos completos partiendo de un lienzo en blanco o acelerando el proceso con nuestras plantillas base.",
 
     guide_title: "Guía rápida: ¿Qué puedes crear hoy?",
-    guide_content: "Está guía te explicara de que trata cada parte de está página web.",
+    guide_content: "Esta guía te explica para qué sirve cada apartado de WebForge y qué puedes hacer en cada sección.",
 
     home:
     {
         title: "Panel",
-        intro: "En este apartado podras ver una guía para utilizar la web, las últimas actualizaciones y las estadísitcas de tu página web.",
+        intro: "En este apartado puedes consultar la guía de uso, las últimas actualizaciones de la plataforma y las estadísticas de tu proyecto.",
 
         updates:
         {
             title: "Actualizaciones",
             paragraphs:
             [
-                "En este apartado se mostrá el contenido de las actualizaciones de WebForge. Se podrá ver de cada actualización la versión, los elementods actualizados, añadidos o eliminados y la fecha en la que se actualizo."
+                "Aquí se muestra el historial de actualizaciones de WebForge. En cada entrada podrás ver el número de versión, la fecha de publicación y el detalle de los elementos añadidos, actualizados o eliminados."
             ]
         },
 
         stats:
         {
-            title: "Estadísitcas",
+            title: "Estadísticas",
             paragraphs:
             [
-                "Aqui podrás ver las estadísitcas de tu página web, estara dividio en 3 secciones: El nombre del proyecto, la plantilla utilizada, que versión del proyecto es, cuantas páginas, componentes, formularios e imagenes tienes en la web, y las fechas de creación y de la última vez que guardaste o exportaste el proyecto.",
-                
-                "En general podrás ver el nombre del proyecto, la plantilla base utilizada y la versión de tu proyecto. La versión empieza por 1.0.0, y. cada vez que exportes el proyecto, la versión aumentara.",
-                
-                "En datos de contenido mostrará las cantidades de tu proyecto: Cuantos elementos de cada (páginas, formularios, imágenes...) has creado, y cuantos elementos estas utilizando en tu proyecto actualmente.",
-                
-                "En actividad y estado, se mostrará la fecha de creación del proyecto y la fecha de la última actualización (el último export)."
+                "Aquí podrás consultar las estadísticas de tu proyecto, divididas en tres bloques: información general, datos de contenido y actividad.",
+
+                "En información general verás el nombre del proyecto, la plantilla base utilizada y su versión actual. La versión comienza en 1.0.0 y aumenta automáticamente cada vez que exportas el proyecto.",
+
+                "En datos de contenido se muestran las cantidades de tu proyecto: cuántos elementos de cada tipo (páginas, estructuras, componentes, formularios, imágenes, etc.) has creado y cuántos estás utilizando actualmente.",
+
+                "En actividad y estado podrás revisar la fecha de creación del proyecto y la fecha de su última actualización o exportación."
             ]
         }
     },
@@ -40,14 +40,14 @@ export const welcome =
     general:
     {
         title: "General",
-        intro: "Configuración general del proyecto",
+        intro: "Configuración general e identidad básica del proyecto.",
 
         website:
         {
             title: "Sitio web",
             paragraphs:
             [
-                "Aqui podras escoger el nombre de la web, el favicon de la web y los prefijos y sufijos de los títulos de las páginas. Por ejemplo, si pones de prefijo 'WebForde | ', todos los títulos tendrán este prefijo: 'WebForge | Home'."
+                "Aquí podrás definir el nombre de la web, el favicon y los prefijos y sufijos para los títulos de las páginas. Por ejemplo, si estableces el prefijo 'WebForge | ', todos los títulos seguirán el formato 'WebForge | Home'."
             ]
         },
 
@@ -56,10 +56,10 @@ export const welcome =
             title: "Configuración de la web",
             paragraphs:
             [
-                "Aqui podrás establecer valores por defecto, que serían el ancho máximo, el padding de la web, el fondo y la tipografía principal y secundaria.",
-                "Estos valores solo estarán por defecto, luego se podrán cambiar en el editor sin problemas.",
-                "El padding de la web solo afectara al body, no afectará el padding del resto de componentes.",
-                "La tipografía principal será para títulos y la secundaria para textos (el resto)."
+                "Aquí podrás establecer los valores por defecto del sitio: ancho máximo, padding del body, fondo y tipografías principal y secundaria.",
+                "Estos valores actúan como base inicial, pero podrás modificarlos más adelante en el editor sin problemas.",
+                "El padding configurado aquí solo se aplica al body del documento y no afecta al padding interno del resto de componentes.",
+                "La tipografía principal se usará por defecto para los títulos y la secundaria para los textos generales."
             ]
         },
 
@@ -68,9 +68,9 @@ export const welcome =
             title: "Idiomas del proyecto",
             paragraphs:
             [
-                "En el apartado de idiomas podrás escoger los idiomas que va a tener tu proyecto. Deberás escoger un idioma principal, que estará por defecto en inglés. Los idiomas secundarios son opcionales.",
-                "Todos los textos de la web los deberás escribir en el idioma principal que hayas escogido.",
-                "En caso de escoger más de un idioma (o de haber marcado la opción en Exportar Proyecto), los textos se generaran en archivos aparte en la exportación."
+                "En este apartado puedes elegir los idiomas disponibles en tu proyecto. Deberás seleccionar un idioma principal (por defecto en inglés) y, opcionalmente, añadir idiomas secundarios.",
+                "Todos los textos de la web se redactarán inicialmente en el idioma principal que hayas escogido.",
+                "Si seleccionas más de un idioma (o marcas la opción correspondiente al exportar el proyecto), las traducciones se generarán en archivos separados dentro de la exportación."
             ]
         }
     },
@@ -78,18 +78,18 @@ export const welcome =
     colors:
     {
         title: "Colores",
-        intro: "En este apartado puedes configurar los colores de tu proyecto.",
+        intro: "En este apartado puedes configurar la paleta de colores y fondos de tu proyecto.",
 
         list:
         {
             title: "Lista de colores",
             paragraphs:
             [
-                "En el apartado de colores, tendrás 2 listas de colores (fondos y colores) donde podras añadir, modificar o eliminar los colores. Un color estará formado po el color, el hover, el active y el disabled y, en caso de activar el modo oscuro, de sus contrapartes.",
+                "Tendrás dos listas diferenciadas (fondos y colores) donde podrás añadir, modificar o eliminar elementos. Cada color puede incluir sus variantes de estado (normal, hover, active y disabled) y, si activas el modo oscuro, sus equivalentes para tema oscuro.",
 
-                "La lista de fondos podrás elegir entre un color o una imagen, la imagen puede ser una imagen del apartado media o una imagen de tu ordenador, en este caso esa imagen se guardara automaticamente en media. En caso de ser color le podrás meter el modo oscuro.",
+                "En la lista de fondos podrás elegir entre un color sólido o una imagen. La imagen puede seleccionarse desde la galería de Media o subirse desde tu ordenador, en cuyo caso se guardará automáticamente en Media. Si eliges un color, también podrás definir su variante para el modo oscuro.",
 
-                "En la lista de colores, podrás seleccionar un color, un hover (cuando pasas el click por encima), un active (cuando estas haciendo click) y un disabled (cuando el elemento está desactivado)."
+                "En la lista de colores podrás configurar el color base, el estado hover (al pasar el cursor por encima), el estado active (al hacer clic) y el estado disabled (cuando el elemento está deshabilitado)."
             ]
         },
 
@@ -98,9 +98,9 @@ export const welcome =
             title: "Añadir color",
             paragraphs:
             [
-                "Al pulsar el botón de añadir color o modificar color en la lista de colores se abrira una ventana emergente donde podras configurar el color nuevo o seleccionado.",
-                
-                "En la ventana emergente, en la parte izquierda podrás escoger un nombre para el color, así como, escribir los colores que tu quieras. En la parte derecha podrás ver varias listas de colores, que són: colores básicos, colores de la plantilla y colores usados por el usuario que podrás escoger directamente."
+                "Al pulsar el botón de añadir o modificar un color se abrirá una ventana emergente para configurar el color nuevo o seleccionado.",
+
+                "En la parte izquierda de la ventana podrás asignarle un nombre e introducir los valores de color que prefieras. En la parte derecha dispondrás de varias paletas de referencia (colores básicos, colores de la plantilla y colores ya utilizados en tu proyecto) para seleccionarlos directamente."
             ]
         }
     },
@@ -108,14 +108,14 @@ export const welcome =
     typo:
     {
         title: "Tipografía",
-        intro: "Aqui puedes manejar las tipografías del proyecto.",
+        intro: "Aquí puedes gestionar las tipografías disponibles en el proyecto.",
 
         list:
         {
             title: "Lista de tipografías",
             paragraphs:
             [
-                "En el apartado de tipografías verás una lista con todas las tipografías del proyecto, siempre habrá al menos una tipografía presente."
+                "En este apartado verás una lista con todas las tipografías cargadas en el proyecto. Siempre habrá al menos una tipografía activa disponible."
             ]
         },
 
@@ -124,7 +124,7 @@ export const welcome =
             title: "Añadir tipografía",
             paragraphs:
             [
-                "En esta ventana emergente podrás añadir una tipografía disponible en WebForge, o importar una de tu ordenador."
+                "En esta ventana emergente podrás añadir cualquiera de las tipografías disponibles en el catálogo de WebForge o importar archivos de fuente desde tu ordenador."
             ]
         }
     },
@@ -132,23 +132,23 @@ export const welcome =
     media:
     {
         title: "Media",
-        intro: "Galería de imagenes del proyecto.",
+        intro: "Galería de imágenes del proyecto.",
 
         gallery:
         {
-            title: "Galería de imagenes",
+            title: "Galería de imágenes",
             paragraphs:
             [
-                "Este apartado es la galería de todas las imagenes del proyecto: Las que vienen de WebForge y las que hayas subido tu."
+                "Este apartado reúne todas las imágenes del proyecto: tanto las incluidas por defecto en WebForge como las que hayas subido tú."
             ]
         },
 
         add:
         {
-            title: "Añadir imagenes",
+            title: "Añadir imágenes",
             paragraphs:
             [
-                "Podrás añadir imagenes desde tu ordenador (podrás añadir más de una al mismo tiempo) y además, podrás configurarlas."
+                "Podrás subir una o varias imágenes al mismo tiempo desde tu ordenador y configurar sus propiedades antes o después de añadirlas."
             ]
         },
 
@@ -157,7 +157,7 @@ export const welcome =
             title: "Editar imagen",
             paragraphs:
             [
-                "Podrás editar el ancho, la altura, la rotación, el nombre, el titulo de las imagenes, incluso podrás recortarlas."
+                "Podrás ajustar el ancho, la altura, la rotación, el nombre y el título de cada imagen, además de recortarla según necesites."
             ]
         }
     },
@@ -172,7 +172,7 @@ export const welcome =
             title: "Galería de iconos",
             paragraphs:
             [
-                "Este apartado es la galería de todos los iconos del proyecto: Los que vienen de WebForge y los que hayas subido tu. Estos iconos sirven para logos e iconos en el editor."
+                "Este apartado contiene todos los iconos del proyecto: los que vienen integrados en WebForge y los que hayas subido tú. Podrás utilizarlos como logotipos o iconos dentro del editor."
             ]
         },
 
@@ -181,7 +181,7 @@ export const welcome =
             title: "Añadir iconos",
             paragraphs:
             [
-                "Podrás añadir iconos desde tu ordenador (podrás añadir más de uno al mismo tiempo) y además, podrás configurarlos."
+                "Podrás subir uno o varios iconos a la vez desde tu ordenador y ajustar sus datos básicos."
             ]
         },
 
@@ -190,7 +190,7 @@ export const welcome =
             title: "Editar icono",
             paragraphs:
             [
-                "Podrás editar el nombre, el titulo y la rotación."
+                "Podrás editar el nombre, el título y la rotación de cada icono."
             ]
         }
     },
@@ -198,23 +198,25 @@ export const welcome =
     pages:
     {
         title: "Páginas",
-        intro: "En este apartado estan todas las páginas del proyecto",
+        intro: "En este apartado puedes gestionar todas las páginas de tu proyecto.",
 
         list:
         {
-            title: "",
+            title: "Lista de páginas",
             paragraphs:
             [
-                
+                "Aquí verás todas las páginas creadas en tu proyecto (como Inicio, Contacto, etc.) junto con su ruta y estado.",
+                "Desde esta lista podrás abrir cada página en el editor visual, duplicarla, modificar sus datos básicos (nombre, ruta URL, título y estructura asignada) o eliminarla."
             ]
         },
 
         add:
         {
-            title: "",
+            title: "Añadir página",
             paragraphs:
             [
-                
+                "Al crear una nueva página podrás partir de un lienzo en blanco o elegir una plantilla prediseñada para acelerar el diseño.",
+                "Solo tendrás que indicar el nombre de la página, su ruta URL y, si lo deseas, asignarle un header y un footer existentes."
             ]
         }
     },
@@ -222,23 +224,24 @@ export const welcome =
     layouts:
     {
         title: "Estructuras",
-        intro: "En este apartado estan todos los headers y footers del proyecto",
+        intro: "En este apartado puedes gestionar todos los headers y footers del proyecto.",
 
         list:
         {
-            title: "",
+            title: "Lista de estructuras",
             paragraphs:
             [
-                
+                "Aquí se muestran todos los headers y footers disponibles en tu proyecto para reutilizarlos en distintas páginas.",
+                "Podrás editar su diseño, duplicarlos para crear variantes o eliminarlos si ya no los necesitas."
             ]
         },
 
         add:
         {
-            title: "",
+            title: "Añadir estructura",
             paragraphs:
             [
-                
+                "Podrás crear un nuevo header o footer desde cero o partiendo de una plantilla base de WebForge, y personalizar su logotipo, enlaces de navegación y estilos en el editor."
             ]
         }
     },
@@ -246,23 +249,24 @@ export const welcome =
     components:
     {
         title: "Componentes",
-        intro: "En este apartado estan todos los componentes del proyecto",
+        intro: "En este apartado puedes gestionar todos los componentes reutilizables del proyecto.",
 
         list:
         {
-            title: "",
+            title: "Lista de componentes",
             paragraphs:
             [
-                
+                "Aquí encontrarás todos los componentes creados o importados en tu proyecto (tarjetas, banners, botones, bloques de contenido, etc.).",
+                "Desde la lista podrás abrirlos para editarlos, duplicarlos o eliminarlos, manteniendo la coherencia visual en todas las páginas donde los utilices."
             ]
         },
 
         add:
         {
-            title: "",
+            title: "Añadir componente",
             paragraphs:
             [
-                
+                "Podrás diseñar un componente personalizado desde cero o tomar como base uno de los componentes prediseñados de WebForge para reutilizarlo en cualquier página o estructura."
             ]
         }
     },
@@ -270,23 +274,23 @@ export const welcome =
     forms:
     {
         title: "Formularios",
-        intro: "En este apartado estan todos los formularios del proyecto",
+        intro: "En este apartado puedes gestionar todos los formularios del proyecto.",
 
         list:
         {
-            title: "",
+            title: "Lista de formularios",
             paragraphs:
             [
-                
+                "Aquí se agrupan todos los formularios de tu web (contacto, suscripción, registro, etc.) para que puedas revisarlos, editarlos, duplicarlos o eliminarlos fácilmente."
             ]
         },
 
         add:
         {
-            title: "",
+            title: "Añadir formulario",
             paragraphs:
             [
-                
+                "Podrás crear un formulario nuevo desde cero o a partir de una plantilla base, configurando sus campos, etiquetas, validaciones y botón de envío antes de insertarlo en tus páginas."
             ]
         }
     },
@@ -294,14 +298,15 @@ export const welcome =
     project:
     {
         title: "Proyecto",
-        intro: "En este apartado estan las opciones del proyecto: exportar proyecto, exportar json, importar, eliminar.",
+        intro: "En este apartado están las opciones de gestión del proyecto: exportar el proyecto, exportar en JSON, importar o eliminar.",
 
         download: // Export project
         {
             title: "Exportar proyecto",
             paragraphs:
             [
-                
+                "Genera y descarga el código fuente completo de tu proyecto frontend listo para usar o desplegar, incluyendo las páginas, estilos, recursos multimedia y archivos de idiomas si corresponde.",
+                "Cada vez que exportes el proyecto, su número de versión se incrementará automáticamente."
             ]
         },
         export:
@@ -309,7 +314,7 @@ export const welcome =
             title: "Exportar JSON",
             paragraphs:
             [
-                
+                "Descarga un archivo JSON con toda la configuración, estructura, estilos y contenido de tu proyecto. Es útil como copia de seguridad o para trasladar el proyecto a otro entorno."
             ]
         },
 
@@ -318,7 +323,7 @@ export const welcome =
             title: "Importar proyecto",
             paragraphs:
             [
-                
+                "Permite cargar un archivo JSON exportado previamente desde WebForge para restaurar un proyecto completo o continuar trabajando sobre una configuración guardada."
             ]
         },
 
@@ -327,7 +332,7 @@ export const welcome =
             title: "Eliminar proyecto",
             paragraphs:
             [
-                
+                "Elimina de forma permanente el proyecto actual junto con todas sus páginas, estructuras, componentes, estilos y archivos asociados. Esta acción no se puede deshacer."
             ]
         }
     }

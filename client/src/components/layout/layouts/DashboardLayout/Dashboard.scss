@@ -108,7 +108,6 @@ $items-font-size: 0.92rem;
             padding: $left-a-padding;
 
             color: $header-a-color;
-            text-decoration: none;
             white-space: nowrap;
             transition: color 0.1s ease, background-color 0.1s ease;
 
@@ -183,7 +182,6 @@ $items-font-size: 0.92rem;
                 font-size: $right-btn-size;
                 color: $header-a-color;
                 text-align: left;
-                text-decoration: none;
                 background: none;
                 border: none;
                 cursor: pointer;

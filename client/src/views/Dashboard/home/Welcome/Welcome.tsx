@@ -21,16 +21,25 @@ const Section = ({code, children}: SectionProps) =>
     const handleSection = () => setIsOpen(!isOpen);
 
     return (
-        <section className="guide-section">
-            <div onClick={handleSection}>
+        <section className={`guide-section ${isOpen ? 'is-open' : ''}`}>
+            {/* Section title + arrow */}
+            <button
+                type="button"
+                className="section-trigger"
+                onClick={handleSection}
+                aria-expanded={isOpen}
+            >
                 <h3>{t(`welcome.${code}.title`)}</h3>
-                <span className={`${isOpen ? 'open' : ''}`}>▼</span>
-            </div>
+                <span className="arrow" aria-hidden="true">▼</span>
+            </button>
+            {/* Content */}
             {isOpen && (
-            <>
-                <p>{t(`welcome.${code}.intro`)}</p>
-                {children}
-            </>
+            <div className="section-body">
+                <p className="section-intro">{t(`welcome.${code}.intro`)}</p>
+                <div className="sub-list">
+                    {children}
+                </div>
+            </div>
             )}
         </section>
     );
@@ -38,7 +47,6 @@ const Section = ({code, children}: SectionProps) =>
 
 const SubSection = ({code}: SubSectionProps) =>
 {
-    /* code = "home.stats" por ejemplo */
     const { t, tList } = useTranslation();
 
     const content = tList(`welcome.${code}.paragraphs`);
@@ -73,29 +81,31 @@ const WelcomeView = () =>
     ]
 
     return (
-    <>
-    <header id="welcome">
-        <h1>{t('welcome.title')}</h1>
-        <p>{t('welcome.intro')}</p>
-    </header>
-    <div id="guide">
-        <div>
-            <h2>{t('welcome.guide_title')}</h2>
-            <p>{t('welcome.guide_content')}</p>
-        </div>
+    <div id="welcome">
+        <header id="welcome-header">
+            <h1>{t('welcome.title')}</h1>
+            <p className="welcome-intro">{t('welcome.intro')}</p>
+        </header>
+        <section id="guide">
+            <div className="guide-header">
+                <h2>{t('welcome.guide_title')}</h2>
+                <p>{t('welcome.guide_content')}</p>
+            </div>
 
-        {sectionsInfo.map((section) => (
-            <Section key={section.code} code={section.code}>
-                {section.sections.map((item, index) => (
-                    <SubSection
-                        key={index} 
-                        code={`${section.code}.${item}`}
-                    />
+            <div className="guide-list">
+                {sectionsInfo.map((section) => (
+                    <Section key={section.code} code={section.code}>
+                        {section.sections.map((item, index) => (
+                            <SubSection
+                                key={index} 
+                                code={`${section.code}.${item}`}
+                            />
+                        ))}
+                    </Section>
                 ))}
-            </Section>
-        ))}
+            </div>
+        </section>
     </div>
-    </>
     );
 };
 

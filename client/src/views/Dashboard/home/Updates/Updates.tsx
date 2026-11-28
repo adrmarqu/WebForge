@@ -1,3 +1,5 @@
+import './Updates.scss'
+
 const UpdatesView = () =>
 {
     return (
