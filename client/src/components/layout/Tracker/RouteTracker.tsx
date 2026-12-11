@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useNavigationStore } from '../../../store/useNavigationStore';
+import { useNavigationStore } from '../../../store/useNavigationStore.ts';
 
 const RouteTracker = (): React.ReactNode =>
 {

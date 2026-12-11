@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "../../i18n/useTranslation";
-import { useAppStore } from "../../store/useAppStore";
+import { useAppStore } from "../../store/useAppStore.ts";
 
 import Button from "../../components/common/Button/Button";
 import DialogSelect from "../../components/common/Dialog/DialogSelect";

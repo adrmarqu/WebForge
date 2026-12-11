@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from "../../i18n/useTranslation";
 import { NavLink, useLocation } from 'react-router-dom';
 import { PATH } from "../../routes";
-import { useAuthStore } from '../../store/useAuthStore';
+import { getLogin } from '../../store/utils/auth';
 
 interface SubItem
 {
@@ -67,7 +67,7 @@ const DashboardNav = () =>
     const { t } = useTranslation();
     const { pathname } = useLocation();
 
-    const login = useAuthStore((state) => state.username) || false;
+    const login = getLogin();
 
     /* Open sections */
     const getCurrentActiveSection = (): string | null =>

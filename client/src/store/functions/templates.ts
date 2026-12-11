@@ -9,7 +9,9 @@ export const initialBlankState: AppState =
         template: "blank",
         version: "1.0.0",
         creation: "",
-        last: ""
+        last: "",
+        exp: "",
+        save: ""
     },
 
     config:
@@ -44,8 +46,8 @@ export const loadTemplateData = (jsonData: AppState) =>
         {
             ...jsonData.website,
 
-            creation: jsonData.website.creation || new Date(),
-            last: new Date()
+            creation: jsonData.website.creation || new Date().toISOString(),
+            last: new Date().toISOString()
         },
         config: jsonData.config,
         colors: jsonData.colors,

@@ -345,5 +345,30 @@ export const updates =
 
 export const stats =
 {
-    
+    general: "General",
+    quote: "Cuotas del proyecto (creados / max)",
+    use: "Uso y limpieza (usados / creados)",
+    state: "Actividad y estado",
+
+    name: "Nombre del proyecto",
+    tpl: "Plantilla base",
+    version: "Versión del proyecto",
+
+    pages: "Páginas",
+    lay: "Estructuras",
+    comp: "Componentes",
+    form: "Formularios",
+    col: "Colores",
+    txt: "Tipografías",
+    img: "Imagenes",
+    icon: "Iconos",
+
+    tot: "Elementos sin usar",
+
+    start: "Fecha de creación",
+    upd: "Fecha de actualización",
+    exp: "Fecha de exportación",
+    save: "Fecha de guardado",
+
+    hour: "Mostrar horas y minutos"
 };

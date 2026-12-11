@@ -38,6 +38,8 @@ export interface WebData
     template: string;
     version: string;
 
-    creation: Date | string;
-    last: Date | string;
+    creation: string;
+    last: string;
+    exp: string;
+    save: string;
 }

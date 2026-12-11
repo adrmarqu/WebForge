@@ -1,0 +1,91 @@
+$stats-max-width: 1050px;
+$stats-padding: 2rem 2.5rem 3.5rem;
+$stats-gap: 1.5rem;
+
+$card-radius: 10px;
+$item-radius: 6px;
+
+#stats
+{
+    max-width: $stats-max-width;
+    margin: 0 auto;
+    padding: $stats-padding;
+
+    display: flex;
+    flex-direction: column;
+    gap: $stats-gap;
+
+    .stat-card
+    {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-card);
+        border-radius: $card-radius;
+        box-shadow: 0 2px 8px var(--shadow-card);
+        padding: 1.25rem 1.35rem;
+
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover
+        {
+            border-color: var(--border-card-hover);
+            box-shadow: 0 4px 12px var(--shadow-accent);
+        }
+
+        h3
+        {
+            color: var(--bg-nav-active);
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.35rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .stat-item
+        {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+
+            padding: 0.55rem 0.65rem;
+            border-radius: $item-radius;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background-color 0.15s ease;
+
+            &:last-child
+            {
+                border-bottom: none;
+            }
+
+            &:hover
+            {
+                background-color: var(--bg-hover-soft);
+            }
+
+            p:first-child
+            {
+                color: var(--text-secondary);
+            }
+
+            p:last-child
+            {
+                color: var(--text-primary);
+                font-weight: 600;
+                font-variant-numeric: tabular-nums;
+                text-align: right;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px)
+{
+    #stats
+    {
+        padding: 1.25rem 1rem 2.5rem;
+        gap: 1rem;
+    }
+}

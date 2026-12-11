@@ -5,7 +5,7 @@ interface AttributeList
     content?: string;
 }
 
-/* 
+/*
 html:   <code [attributes]>{children}</code>
 others: layouts, forms or components
 */
