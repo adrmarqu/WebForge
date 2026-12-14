@@ -1,9 +1,10 @@
 /* Error messages */
-export const errors =
+export const error =
 {
     400:
     {
-        file: "Error: El archivo seleccionado no es un JSON válido."
+        file_json: "Error: El archivo seleccionado no es un JSON válido.",
+        file_favicon: "Error: El archivo subido no es una imagen."
     },
     404:
     {

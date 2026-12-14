@@ -332,8 +332,28 @@ $items-font-size: 0.92rem;
     }
 }
 
+/* Dashboard content */
+$dashboard-max-width: 1050px;
+$dashboard-padding: 2rem 2.5rem 3.5rem;
+$dashboard-padding-mobile: 1.25rem 1rem 2.5rem;
+
 #dashboard
 {
     flex: 1;
     height: $nav-height;
+    padding: $dashboard-padding;
+
+    > *
+    {
+        max-width: $dashboard-max-width;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 768px)
+{
+    #dashboard
+    {
+        padding: $dashboard-padding-mobile;
+    }
 }

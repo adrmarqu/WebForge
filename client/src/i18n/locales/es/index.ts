@@ -1,16 +1,16 @@
 import { login } from "./admin/login";
 import { profile } from "./admin/profile";
 import { btn, dialog } from "./common";
-import { builders } from "./dash/builders";
-import { decoration } from "./dash/decoration";
+import { page, layout, component, form } from "./dash/builders";
+import { color, typo } from "./dash/decoration";
 import { stats, updates, welcome } from "./dash/panel";
-import { general, langs, website } from "./dash/general";
-import { media } from "./dash/media";
+import { website, config, lang } from "./dash/general";
+import { image, icon } from "./dash/media";
 import { nav } from "./dash/nav";
 import { project } from "./dash/project";
 import { footer } from "./layout/footer";
 import { header } from "./layout/header";
-import { errors } from "./messages/errors";
+import { error } from "./messages/error";
 import { success } from "./messages/success";
 import { home } from "./others/home";
 
@@ -20,7 +20,7 @@ export const es =
     btn,
     dialog,
     /* Messages */
-    errors,
+    error,
     success,
     /* Layouts */
     header,
@@ -30,15 +30,20 @@ export const es =
     profile,
     /* Dashboard */
     nav,
-    decoration,
+    color,
+    typo,
     welcome,
     updates,
     stats,
-    general,
+    config,
     website,
-    langs,
-    builders,
-    media,
+    lang,
+    page,
+    layout,
+    component,
+    form,
+    image,
+    icon,
     project,
     /* Editor */
     /* Others */

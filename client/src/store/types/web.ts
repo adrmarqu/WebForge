@@ -9,7 +9,7 @@ interface AttributeList
 html:   <code [attributes]>{children}</code>
 others: layouts, forms or components
 */
-interface PageElement
+export interface PageElement
 {
     id: string;
     type: "html" | "component" | "form" | "layout";

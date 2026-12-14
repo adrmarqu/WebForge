@@ -1,5 +1,10 @@
 /* Images, Icons */
-export const media =
+export const image =
 {
+    title: "Imagenes",
+};
 
+export const icon =
+{
+    title: "Iconos",
 };

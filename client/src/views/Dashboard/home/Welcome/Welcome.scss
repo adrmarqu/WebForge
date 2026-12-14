@@ -1,5 +1,3 @@
-$welcome-max-width: 1050px;
-$welcome-padding: 2rem 2.5rem 3.5rem;
 $welcome-gap: 2rem;
 $welcome-gap-small: 1.5rem;
 
@@ -24,10 +22,6 @@ $accent-dot: var(--text-nav-hover);
 // Welcome container
 #welcome
 {
-    max-width: $welcome-max-width;
-    margin: 0 auto;
-    padding: $welcome-padding;
-
     display: flex;
     flex-direction: column;
     gap: $welcome-gap;
@@ -199,7 +193,6 @@ $accent-dot: var(--text-nav-hover);
 {
     #welcome
     {
-        padding: 1.25rem 1rem 2.5rem;
         gap: $welcome-gap-small;
     }
 

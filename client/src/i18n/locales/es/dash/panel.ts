@@ -340,11 +340,13 @@ export const welcome =
 
 export const updates =
 {
-    
+    title: "Actualizaciones"
 };
 
 export const stats =
 {
+    title: "Datos de la web",
+
     general: "General",
     quote: "Cuotas del proyecto (creados / max)",
     use: "Uso y limpieza (usados / creados)",
@@ -362,6 +364,7 @@ export const stats =
     txt: "Tipografías",
     img: "Imagenes",
     icon: "Iconos",
+    lang: "Idiomas",
 
     tot: "Elementos sin usar",
 

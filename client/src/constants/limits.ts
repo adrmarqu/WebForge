@@ -6,3 +6,4 @@ export const colorLimit: number = 50;
 export const typoLimit: number = 100;
 export const imageLimit: number = 50;
 export const iconLimit: number = 20;
+export const langLimit: number = 100;

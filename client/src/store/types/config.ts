@@ -18,7 +18,6 @@ interface TypoState
 
 export interface WebConfig
 {
-    favicon?: string;
     prefix?: string;
     sufix?: string;
 

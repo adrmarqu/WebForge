@@ -12,14 +12,18 @@ import
     colorLimit as co,
     typoLimit as tl,
     imageLimit as il,
-    iconLimit as ic
+    iconLimit as ic,
+    langLimit as lgl
 } from '../../../../constants/limits';
 import './Stats.scss'
 import { useState } from 'react';
+import { countUsedElements } from '../../../../store/utils/use';
+import TitleSection from '../../../../components/common/TitleSection/TitleSection';
 
 interface CardProps
 {
     title: string;
+    action?: React.ReactNode;
     children: React.ReactNode;
 };
 
@@ -29,25 +33,52 @@ interface ItemProps
     value: string;
 };
 
+interface HourProps
+{
+    hour: boolean;
+    onChange: () => void;
+    text: string;
+}
+
 const ItemCard = ({title, value}: ItemProps) =>
 {
-    if (!value) value = "-";
+    if (!value || value == "0 / 0") value = "-";
 
     return (
     <div className='stat-item'>
         <p>{title}</p>
-        <p>{value}</p>
+        <p className='capitalize'>{value}</p>
     </div>
     );
 };
 
-const StatCard = ({title, children}: CardProps) =>
+const ToggleHour = ({hour, onChange, text}: HourProps) =>
 {
     return (
-    <div className='stat-card'>
-        <h3>{title}</h3>
+    <label className='stat-toggle'>
+        <input
+            type="checkbox"
+            checked={hour}
+            onChange={onChange}
+        />
+        <span className='stat-toggle-track' aria-hidden="true">
+            <span className='stat-toggle-thumb' />
+        </span>
+        <span className='stat-toggle-label'>{text}</span>
+    </label>
+    )
+};
+
+const StatCard = ({title, action, children}: CardProps) =>
+{
+    return (
+    <section className='stat-card'>
+        <div className='stat-card-header'>
+            <h3>{title}</h3>
+            {action}
+        </div>
         {children}
-    </div>
+    </section>
     );
 };
 
@@ -60,8 +91,9 @@ const StatsView = () =>
     // Prefix of t()
     const p: string = "stats";
 
-    // Stats
-    const { name, tpl, version, created, last, exp, save } = useAppStore(useShallow((state) => ({
+    // Project Stats
+    const { name, tpl, version, created, last, exp, save } = useAppStore(useShallow((state) => (
+    {
         name: state.website.name,
         tpl: state.website.template,
         version: state.website.version,
@@ -70,23 +102,39 @@ const StatsView = () =>
         exp: cleanDate(state.website.exp, showHour),
         save: cleanDate(state.website.save, showHour),
     })));
-
-    const np = useAppStore((state) => state.pages.length)
-    const nl = useAppStore((state) => state.layouts.length)
-    const nc = useAppStore((state) => state.components.length)
-    const nf = useAppStore((state) => state.forms.length)
-    const nco = useAppStore((state) => state.colors.length)
-    const nt = useAppStore((state) => state.typos.length)
-    const ni = useAppStore((state) => state.images.length)
-    const nic = useAppStore((state) => state.icons.length)
+    // Creation stats
+    const { np, nl, nc, nf, nco, nt, ni, nic, lg } =
+    useAppStore(useShallow((state) => (
+    {
+        np: state.pages.length,
+        nl: state.layouts.length,
+        nc: state.components.length,
+        nf: state.forms.length,
+        nco: state.colors.length,
+        nt: state.typos.length,
+        ni: state.images.length,
+        nic: state.icons.length,
+        lg: state.config.lang.langs.length
+    })));
     const total: number = nl + nc + nf + nco + nt + ni + nic;
+    // Use stats
+    const { layouts: ul, components: uc, forms: uf, images: ui, icons: uic } = countUsedElements()
+    
+    const { uco, ut } =
+    useAppStore(useShallow((state) => (
+    {
+        uco: state.colors.length,
+        ut: state.typos.length,
+    })));
+    const totalUses: number = ul + uc + uf + uco + ut + ui + uic;
 
     const c = (a: number, b: number): string => `${a} / ${b}`;
-
-    const handleHours = () => setShowHour(!showHour);
+    const handleHours = () => setShowHour((prev) => !prev);
 
     return (
-    <section id="stats">
+    <div id="stats">
+        {/* Title */}
+        <TitleSection title={t(`${p}.title`)} />
         {/* General */}
         <StatCard title={t(`${p}.general`)}>
             <ItemCard title={t(`${p}.name`)} value={name}/>
@@ -103,28 +151,41 @@ const StatsView = () =>
             <ItemCard title={t(`${p}.txt`)} value={c(nt, tl)} />
             <ItemCard title={t(`${p}.img`)} value={c(ni, il)} />
             <ItemCard title={t(`${p}.icon`)} value={c(nic, ic)} />
+            <ItemCard title={t(`${p}.lang`)} value={c(lg, lgl)} />
         </StatCard>
         {/* Uso */}
         <StatCard title={t(`${p}.use`)}>
-            <ItemCard title={t(`${p}.lay`)} value={c(0, nl)} />
-            <ItemCard title={t(`${p}.comp`)} value={c(0, nc)} />
-            <ItemCard title={t(`${p}.form`)} value={c(0, nf)} />
-            <ItemCard title={t(`${p}.col`)} value={c(0, nco)} />
-            <ItemCard title={t(`${p}.txt`)} value={c(0, nt)} />
-            <ItemCard title={t(`${p}.img`)} value={c(0, ni)} />
-            <ItemCard title={t(`${p}.icon`)} value={c(0, nic)} />
-            <ItemCard title={t(`${p}.tot`)} value={c(0, total)} />
+            <ItemCard title={t(`${p}.lay`)} value={c(ul, nl)} />
+            <ItemCard title={t(`${p}.comp`)} value={c(uc, nc)} />
+            <ItemCard title={t(`${p}.form`)} value={c(uf, nf)} />
+            <ItemCard title={t(`${p}.col`)} value={c(uco, nco)} />
+            <ItemCard title={t(`${p}.txt`)} value={c(ut, nt)} />
+            <ItemCard title={t(`${p}.img`)} value={c(ui, ni)} />
+            <ItemCard title={t(`${p}.icon`)} value={c(uic, nic)}/>
+            <ItemCard
+                title={t(`${p}.tot`)}
+                value={c(totalUses, total)}
+            />
         </StatCard>
         {/* State data */}
-        <StatCard title={t(`${p}.state`)}>
+        <StatCard
+            title={t(`${p}.state`)}
+            action=
+            {
+                <ToggleHour 
+                    hour={showHour}
+                    onChange={handleHours}
+                    text={t(`${p}.hour`)}
+                />
+            }
+        >
             <ItemCard title={t(`${p}.start`)} value={created}/>
             <ItemCard title={t(`${p}.upd`)} value={last}/>
             <ItemCard title={t(`${p}.exp`)} value={exp}/>
             {login &&
                 <ItemCard title={t(`${p}.save`)} value={save}/>}
         </StatCard>
-        <button onClick={handleHours}>{t(`${p}.hour`)}</button>
-    </section>
+    </div>
     );
 };
 

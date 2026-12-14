@@ -1,5 +1,10 @@
 /* Colors, Typo */
-export const decoration =
+export const color =
 {
+    title: "Colores",
+};
 
+export const typo =
+{
+    title: "Tipografías",
 };
