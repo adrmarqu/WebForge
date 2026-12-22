@@ -15,6 +15,18 @@ export const website =
 export const config =
 {
     title: "Configuración general",
+
+    max_width:
+    {
+        title: "Ancho máximo",
+        desc: "Define el ancho máximo de la web. Este es un valor por defecto, en el editor. el valor se podrá cambiar por uno personalizado."
+    },
+
+    padding:
+    {
+        title: "Relleno",
+        desc: "Define el relleno de la web"
+    }
     
 };
 

@@ -14,21 +14,24 @@ const WebsiteView = () =>
 
     const p = "website";
     const faviconDefault = "/favicon.png";
+    const defaultName = "WebForge"
 
-    const webName = useAppStore((state) => state.website.name) || "WebForge";
-    const pre = useAppStore((state) => state.config.prefix) || "";
-    const suf = useAppStore((state) => state.config.sufix) || "";
-
-    const [name, setName] = useState<string>(webName);
     const [source, setSource] = useState<string>(faviconDefault);
-    const [prefix, setPrefix] = useState<string>(pre);
-    const [sufix, setSufix] = useState<string>(suf);
 
-    const handleName = (e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value);
-    const handlePrefix = (e: React.ChangeEvent<HTMLInputElement>) => setPrefix(e.target.value);
-    const handleSufix = (e: React.ChangeEvent<HTMLInputElement>) => setSufix(e.target.value);
+    const name = useAppStore((state) => state.config.name);
+    const prefix = useAppStore((state) => state.config.prefix) || "";
+    const sufix = useAppStore((state) => state.config.sufix) || "";
 
-    /* Get favicon */
+    const updateConfig = useAppStore((state) => state.updateConfig);
+
+    const handleName = (e: React.ChangeEvent<HTMLInputElement>) =>
+        updateConfig({ name: e.target.value });
+    const handlePrefix = (e: React.ChangeEvent<HTMLInputElement>) =>
+        updateConfig({ prefix: e.target.value });
+    const handleSufix = (e: React.ChangeEvent<HTMLInputElement>) =>
+        updateConfig({ sufix: e.target.value });
+
+    /* Get favicon (from indexedDB) */
     useEffect(() =>
     {
         let active = true;
@@ -57,7 +60,7 @@ const WebsiteView = () =>
         };
     }, []);
 
-    /* New favicon */
+    /* New favicon (Save facicon to indexedDB) */
     const newFavicon = async (e: React.ChangeEvent<HTMLInputElement>) =>
     {
         const file = e.target.files?.[0];
@@ -80,16 +83,16 @@ const WebsiteView = () =>
         }
         catch (error)
         {
-
+            console.error("Error:", error)
+            toast.error(t('error.500.read_image'));
         }
-
-        await saveMediaBlob(FAVICON_KEY, file);
-
-        const url = URL.createObjectURL(file);
-        setSource(url);
+        finally
+        {
+            e.target.value = "";
+        }
     };
 
-    /* Delete favicon */
+    /* Delete favicon (from useState and indexedDB) */
     const deleteFavicon = async () =>
     {
         await deleteMediaBlob(FAVICON_KEY);
@@ -110,16 +113,20 @@ const WebsiteView = () =>
                     <span />
                 </div>
                 <div className="browser-tab">
-                    <img src={source} alt={name} className="browser-tab-icon" />
+                    <img src={source} alt="favicon" title="favicon" className="browser-tab-icon" />
                     <span className="browser-tab-title">
-                        {prefix}{t(`${p}.title`)}{sufix}
+                        {prefix ? `${prefix} ` : ""}
+                        {t(`${p}.title`)}
+                        {sufix ? ` ${sufix}` : ""}
                     </span>
                     {/* The x */}
-                    <span className="browser-tab-close" aria-hidden="true">&times;</span>
+                    <span className="browser-tab-close" aria-hidden="true">
+                        &times;
+                    </span>
                 </div>
             </div>
             <div className="browser-address">
-                <span className="address-pill">{name}</span>
+                <span className="address-pill">{name ? name : defaultName}</span>
             </div>
         </section>
 
@@ -137,7 +144,7 @@ const WebsiteView = () =>
                     type="text"
                     className="web-input"
                     value={name}
-                    placeholder="WebForge"
+                    placeholder={defaultName}
                     onChange={handleName}
                 />
             </div>
@@ -150,7 +157,7 @@ const WebsiteView = () =>
                 <div className="favicon-control">
                     {/* Favicon image + Remove Favicon */}
                     <div className="favicon-preview">
-                        <img src={source} alt={name} />
+                        <img src={source} alt="favicon" title="favicon" />
                         {source !== faviconDefault && (
                             <button
                                 type="button"
@@ -193,7 +200,7 @@ const WebsiteView = () =>
                         type="text"
                         className="web-input"
                         value={prefix}
-                        placeholder={`${name} | `}
+                        placeholder={name ? `${name} |` : `${defaultName} |`}
                         onChange={handlePrefix}
                     />
                 </div>
@@ -206,7 +213,7 @@ const WebsiteView = () =>
                         type="text"
                         className="web-input"
                         value={sufix}
-                        placeholder={` | ${name}`}
+                        placeholder={name ? `| ${name}` : `| ${defaultName}`}
                         onChange={handleSufix}
                     />
                 </div>

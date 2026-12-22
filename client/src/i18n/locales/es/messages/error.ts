@@ -16,6 +16,7 @@ export const error =
     },
     500:
     {
-        read: "Error al leer el archivo. Intentalo de nuevo."
+        read: "Error al leer el archivo. Intentalo de nuevo.",
+        read_image: "Error al subir la imagen. Intentalo de nuevo."
     }
 };

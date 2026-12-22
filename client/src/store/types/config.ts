@@ -1,7 +1,7 @@
-interface NumberType
+export interface NumberType
 {
-    nbr: number;
-    ext?: string;
+    nbr?: number;
+    unit?: string;
 }
 
 interface LangState
@@ -10,7 +10,7 @@ interface LangState
     langs: string[];
 }
 
-interface TypoState
+export interface TypoState
 {
     name: string;
     weight: number;
@@ -18,22 +18,22 @@ interface TypoState
 
 export interface WebConfig
 {
+    name: string;
     prefix?: string;
     sufix?: string;
 
-    max_width: NumberType;
+    max_width?: NumberType;
     padding: NumberType;
-    bg: string;
-    typo_primary: TypoState;
-    typo_secondary: TypoState;
-    typo_special: TypoState;
+    bg?: string;
+    typo_primary?: TypoState;
+    typo_secondary?: TypoState;
+    typo_special?: TypoState;
 
     lang: LangState;
 }
 
 export interface WebData
 {
-    name: string;
     template: string;
     version: string;
 

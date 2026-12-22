@@ -8,7 +8,7 @@ export interface ConfigSlice
     website: WebData;
     config: WebConfig;
 
-    setName: (webName: string) => void;
+    updateConfig: (partial: Partial<WebConfig>) => void;
 }
 
 export const createConfigSlice: AppSlice<ConfigSlice> = (set) =>
@@ -16,8 +16,8 @@ export const createConfigSlice: AppSlice<ConfigSlice> = (set) =>
     website: initialBlankState.website,
     config: initialBlankState.config,
 
-    setName: (webName) =>
+    updateConfig: (partial) =>
         set((state) => ({
-            website: { ...state.website, name: webName },
+            config: { ...state.config, ...partial },
         })),
 });
