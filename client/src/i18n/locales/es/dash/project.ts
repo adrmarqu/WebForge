@@ -1,5 +1,0 @@
-/* Project */
-export const project =
-{
-
-};

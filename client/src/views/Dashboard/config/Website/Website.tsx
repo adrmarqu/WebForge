@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import TitleSection from "../../../../components/common/TitleSection/TitleSection";
-import { useTranslation } from "../../../../i18n/useTranslation";
+import { ERROR_MESSAGES, SUCCESS_MESSAGES } from "../../../../constants/messages";
 import { useAppStore } from "../../../../store/useAppStore";
 import './Website.scss';
 import { deleteMediaBlob, getMediaBlob, saveMediaBlob } from "../../../../utils/indexedDB";
@@ -10,9 +10,6 @@ import { toast } from "sonner";
 
 const WebsiteView = () =>
 {
-    const { t } = useTranslation();
-
-    const p = "website";
     const faviconDefault = "/favicon.png";
     const defaultName = "WebForge"
 
@@ -70,7 +67,7 @@ const WebsiteView = () =>
         {
             const valid = await isValidImage(file);
             if (!valid) {
-                toast.error(t('error.400.file_favicon')); return ; }
+                toast.error(ERROR_MESSAGES.badRequest.fileFavicon); return ; }
 
             await saveMediaBlob(FAVICON_KEY, file);
 
@@ -79,12 +76,12 @@ const WebsiteView = () =>
 
             const url = URL.createObjectURL(file);
             setSource(url);
-            toast.success(t('success.file_favicon'));
+            toast.success(SUCCESS_MESSAGES.faviconUpdated);
         }
         catch (error)
         {
             console.error("Error:", error)
-            toast.error(t('error.500.read_image'));
+            toast.error(ERROR_MESSAGES.serverError.readImage);
         }
         finally
         {
@@ -98,12 +95,12 @@ const WebsiteView = () =>
         await deleteMediaBlob(FAVICON_KEY);
         if (source.startsWith("blob:")) URL.revokeObjectURL(source);
         setSource(faviconDefault);
-        toast.success(t('success.file_favicon_deleted'));
+        toast.success(SUCCESS_MESSAGES.faviconDeleted);
     };
 
     return (
     <div id="website-general">
-        <TitleSection title={t(`${p}.title_section`)} />
+        <TitleSection title="Website configuration" />
         {/* Browser tab preview */}
         <section className="web-preview-card">
             <div className="browser-chrome">
@@ -116,7 +113,7 @@ const WebsiteView = () =>
                     <img src={source} alt="favicon" title="favicon" className="browser-tab-icon" />
                     <span className="browser-tab-title">
                         {prefix ? `${prefix} ` : ""}
-                        {t(`${p}.title`)}
+                        Title
                         {sufix ? ` ${sufix}` : ""}
                     </span>
                     {/* The x */}
@@ -133,12 +130,12 @@ const WebsiteView = () =>
         {/* Site identity */}
         <section className="web-card">
             <div className="web-card-header">
-                <h3>{t(`${p}.name`)}</h3>
+                <h3>Website name</h3>
             </div>
 
             {/* Website name */}
             <div className="web-field">
-                <label htmlFor="web-name-input">{t(`${p}.name`)}</label>
+                <label htmlFor="web-name-input">Website name</label>
                 <input
                     id="web-name-input"
                     type="text"
@@ -153,7 +150,7 @@ const WebsiteView = () =>
 
             {/* Favicon */}
             <div className="web-field web-field-favicon">
-                <label htmlFor="web-favicon-input">{t(`${p}.ico`)}</label>
+                <label htmlFor="web-favicon-input">Favicon (Website icon)</label>
                 <div className="favicon-control">
                     {/* Favicon image + Remove Favicon */}
                     <div className="favicon-preview">
@@ -161,8 +158,8 @@ const WebsiteView = () =>
                         {source !== faviconDefault && (
                             <button
                                 type="button"
-                                aria-label={t(`${p}.remove_favicon`)}
-                                title={t(`${p}.remove_favicon`)}
+                                aria-label="Remove favicon"
+                                title="Remove favicon"
                                 className="favicon-remove"
                                 onClick={deleteFavicon}
                             >
@@ -172,7 +169,7 @@ const WebsiteView = () =>
                     </div>
                     {/* Favicon input */}
                     <label htmlFor="web-favicon-input" className="favicon-upload">
-                        <span className="favicon-upload-text">{t(`${p}.ico`)}</span>
+                        <span className="favicon-upload-text">Favicon (Website icon)</span>
                         <input
                             id="web-favicon-input"
                             type="file"
@@ -188,13 +185,13 @@ const WebsiteView = () =>
         {/* Title format */}
         <section className="web-card">
             <div className="web-card-header">
-                <h3>{t(`${p}.title`)}</h3>
+                <h3>Title</h3>
             </div>
 
             <div className="web-grid">
                 {/* Prefix */}
                 <div className="web-field">
-                    <label htmlFor="web-prefix-input">{t(`${p}.pre`)}</label>
+                    <label htmlFor="web-prefix-input">Title prefix</label>
                     <input
                         id="web-prefix-input"
                         type="text"
@@ -207,7 +204,7 @@ const WebsiteView = () =>
 
                 {/* Sufix */}
                 <div className="web-field">
-                    <label htmlFor="web-suffix-input">{t(`${p}.suf`)}</label>
+                    <label htmlFor="web-suffix-input">Title suffix</label>
                     <input
                         id="web-suffix-input"
                         type="text"
@@ -221,11 +218,11 @@ const WebsiteView = () =>
 
             {/* Result */}
             <div className="title-preview-box">
-                <span className="title-preview-label">{t(`${p}.title`)}</span>
+                <span className="title-preview-label">Title</span>
                 <div className="title-preview-value">
                     {prefix && <span className="title-affix">{prefix}</span>}
                     
-                    <span className="title-core">{t(`${p}.title`)}</span>
+                    <span className="title-core">Title</span>
                     
                     {sufix && <span className="title-affix">{sufix}</span>}
                 </div>

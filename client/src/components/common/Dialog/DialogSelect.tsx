@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { useTranslation } from "../../../i18n/useTranslation";
 import Button from "../Button/Button";
 
 interface DialogSelectProps
@@ -13,7 +12,6 @@ interface DialogSelectProps
 
 const DialogSelect = ({isOpen, title, children = null, onSave, onCancel}: DialogSelectProps) =>
 {
-    const { t } = useTranslation();
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() =>
@@ -36,10 +34,10 @@ const DialogSelect = ({isOpen, title, children = null, onSave, onCancel}: Dialog
             {/* Buttons */}
             <div>
                 <Button onClick={onCancel} variant="secondary" size="sm">
-                    {t('btn.cancel')}
+                    Cancel
                 </Button>
                 <Button onClick={onSave} variant="primary" size="sm">
-                    {t('btn.select')}
+                    Select
                 </Button>
             </div>
         </dialog>

@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { useTranslation } from "../../i18n/useTranslation";
+import { ERROR_MESSAGES } from "../../constants/messages";
 import { useAppStore } from "../../store/useAppStore.ts";
 
 import Button from "../../components/common/Button/Button";
@@ -12,7 +12,6 @@ import { getTemplate, templatesList } from "../../utils/templates";
 
 const HomeView = () =>
 {
-    const { t } = useTranslation();
     const navigate = useNavigate();
     const inputRef = useRef<HTMLInputElement>(null);
     const storeData = useAppStore(); // Debug
@@ -51,7 +50,7 @@ const HomeView = () =>
         
         if (!templateData)
         {
-            setNewError(t('404.tpl'));
+            setNewError(ERROR_MESSAGES.notFound.template);
             return ;
         }
         
@@ -78,24 +77,24 @@ const HomeView = () =>
     return (
     <>
     <section>
-        <h2>{t('home.title')}</h2>
+        <h2>Welcome to WebForge</h2>
 
         {/* Continue button */}
         {isStoreData && (
             <Button onClick={goDashboard} variant="primary">
-                {t('btn.home.continue')}
+                Continue project
             </Button>
         )}
 
         {/* New tpl button */}
         <Button onClick={openSelect} variant="primary">
-            {t('btn.home.new')}
+            New project
         </Button>
         <span>{newError}</span>
 
         {/* Load tpl button */}
         <Button onClick={openLoad} variant="secondary">
-            {t('btn.home.load')}
+            Load project
         </Button>
         <span>{loadError}</span>
 
@@ -109,7 +108,7 @@ const HomeView = () =>
 
         {/* Config button */}
         <Button onClick={openConfig} variant="special">
-            {t('btn.home.makefile')}
+            Download Makefile
         </Button>
         <span>{configError}</span>
 
@@ -119,7 +118,7 @@ const HomeView = () =>
     </section>
     
     <DialogSelect
-        title={t('home.dialog_tpl')}
+        title="Select a template to start"
         isOpen={isSelectOpen}
         onCancel={closeSelect}
         onSave={saveSelect}
@@ -132,7 +131,7 @@ const HomeView = () =>
 
     <DialogConfig
         isOpen={isConfigOpen}
-        title={t('home.dialog_make')}
+        title="Makefile configuration"
         onCancel={closeConfig}
         onDownload={handleDownload}
     >

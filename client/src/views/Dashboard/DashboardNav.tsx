@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { useTranslation } from "../../i18n/useTranslation";
 import { NavLink, useLocation } from 'react-router-dom';
 import { PATH } from "../../routes";
 import { getLogin } from '../../store/utils/auth';
@@ -64,7 +63,6 @@ const NavSection = ({url = "", title, isCurrent = false, isOpen = false, items =
 
 const DashboardNav = () =>
 {
-    const { t } = useTranslation();
     const { pathname } = useLocation();
 
     const login = getLogin();
@@ -126,47 +124,47 @@ const DashboardNav = () =>
     <nav id='nav-dashboard' className='scroll'><ul>
         {/* Dashboard */}
         <NavSection
-            title={t('nav.dash.title')}
+            title="Dashboard"
             isOpen={openSections.includes("dash")}
             isCurrent={currentActiveKey === "dash"}
             onToggle={() => handleToggle("dash")}
             items={
             [
-                { url: PATH.DASHBOARD, label: t('nav.dash.welcome') },
-                { url: PATH.UPDATE, label: t('nav.dash.updates') },
-                { url: PATH.STATS, label: t('nav.dash.stats') },
+                { url: PATH.DASHBOARD, label: "Welcome" },
+                { url: PATH.UPDATE, label: "Updates" },
+                { url: PATH.STATS, label: "Stats" },
             ]}
         />
         {/* General */}
         <NavSection 
-            title={t('nav.general.title')}
+            title="General"
             isOpen={openSections.includes("general")}
             isCurrent={currentActiveKey === "general"}
             onToggle={() => handleToggle("general")}
             items={
             [
-                { url: PATH.WEBSITE, label: t('nav.general.website') },
-                { url: PATH.CONFIG, label: t('nav.general.config') },
-                { url: PATH.LANG, label: t('nav.general.lang') },
+                { url: PATH.WEBSITE, label: "Website" },
+                { url: PATH.CONFIG, label: "Configuration" },
+                { url: PATH.LANG, label: "Languages" },
             ]}
         />
         {/* Admin */}
         {login && (
         <NavSection 
-            title={t('nav.admin.title')}
+            title="Admin"
             isOpen={openSections.includes("admin")}
             isCurrent={currentActiveKey === "admin"}
             onToggle={() => handleToggle("admin")}
             items={
             [
-                { url: PATH.ADMIN, label: t('nav.admin.profile') },
-                { url: PATH.ADMIN_TPL, label: t('nav.admin.tpl') },
-                { url: PATH.ADMIN_PAGE, label: t('nav.admin.pages') },
-                { url: PATH.ADMIN_LAYOUT, label: t('nav.admin.layouts') },
-                { url: PATH.ADMIN_COM, label: t('nav.admin.com') },
-                { url: PATH.ADMIN_FORM, label: t('nav.admin.forms') },
-                { url: PATH.ADMIN_MEDIA, label: t('nav.admin.media') },
-                { url: PATH.ADMIN_ICON, label: t('nav.admin.icon') },
+                { url: PATH.ADMIN, label: "Profile" },
+                { url: PATH.ADMIN_TPL, label: "Templates" },
+                { url: PATH.ADMIN_PAGE, label: "Pages" },
+                { url: PATH.ADMIN_LAYOUT, label: "Layouts" },
+                { url: PATH.ADMIN_COM, label: "Components" },
+                { url: PATH.ADMIN_FORM, label: "Forms" },
+                { url: PATH.ADMIN_MEDIA, label: "Images" },
+                { url: PATH.ADMIN_ICON, label: "Icons" },
             ]}
         />
         )}
@@ -174,73 +172,73 @@ const DashboardNav = () =>
         <NavSection 
             url={PATH.COLOR} 
             isCurrent={currentActiveKey === "colors"}
-            title={t('nav.colors.title')} 
+            title="Colors" 
         />
         {/* Typography */}
         <NavSection 
             url={PATH.TYPO} 
             isCurrent={currentActiveKey === "typo"}
-            title={t('nav.typo.title')} 
+            title="Typography" 
         />
         {/* Media */}
         <NavSection 
-            title={t('nav.media.title')}
+            title="Media"
             isOpen={openSections.includes("media")}
             isCurrent={currentActiveKey === "media"}
             onToggle={() => handleToggle("media")}
             items={
             [
-                { url: PATH.MEDIA, label: t('nav.media.list') },
-                { url: PATH.MEDIA_ADD, label: t('nav.media.add') },
+                { url: PATH.MEDIA, label: "Image gallery" },
+                { url: PATH.MEDIA_ADD, label: "Add images" },
             ]}
         />
         {/* Icons */}
         <NavSection 
-            title={t('nav.icons.title')}
+            title="Icons"
             isOpen={openSections.includes("icons")}
             isCurrent={currentActiveKey === "icons"}
             onToggle={() => handleToggle("icons")}
             items={
             [
-                { url: PATH.ICON, label: t('nav.icons.list') },
-                { url: PATH.ICON_ADD, label: t('nav.icons.add') },
+                { url: PATH.ICON, label: "Icon gallery" },
+                { url: PATH.ICON_ADD, label: "Add icon" },
             ]}
         />
         {/* Pages */}
         <NavSection 
             url={PATH.PAGES} 
             isCurrent={currentActiveKey === "pages"}
-            title={t('nav.pages.title')} 
+            title="Pages" 
         />
         {/* Layout */}
         <NavSection
             url={PATH.LAYOUT}
             isCurrent={currentActiveKey === "layouts"}
-            title={t('nav.layouts.title')} 
+            title="Layouts" 
         />
         {/* Components */}
         <NavSection 
             url={PATH.COMPONENT} 
             isCurrent={currentActiveKey === "components"}
-            title={t('nav.components.title')} 
+            title="Components" 
         />
         {/* Forms */}
         <NavSection
             url={PATH.FORM} 
             isCurrent={currentActiveKey === "forms"}
-            title={t('nav.forms.title')} 
+            title="Forms" 
         />
         {/* Project */}
         <NavSection 
-            title={t('nav.project.title')}
+            title="Project"
             isOpen={openSections.includes("project")}
             isCurrent={currentActiveKey === "project"}
             onToggle={() => handleToggle("project")}
             items={
             [
-                { url: PATH.DOWNLOAD, label: t('nav.project.download') },
-                { url: PATH.EXPORT, label: t('nav.project.export') },
-                { url: PATH.IMPORT, label: t('nav.project.import') },
+                { url: PATH.DOWNLOAD, label: "Download" },
+                { url: PATH.EXPORT, label: "Export" },
+                { url: PATH.IMPORT, label: "Import" },
             ]}
         />
     </ul></nav>

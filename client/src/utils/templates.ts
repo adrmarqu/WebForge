@@ -1,5 +1,9 @@
-import { t } from "../i18n/useTranslation";
 import type { AppState } from "../store/types/app";
+
+const TEMPLATE_NAMES: Record<string, string> = {
+    blank: "New project",
+    states: "State colors",
+};
 
 interface TemplateModule
 {
@@ -31,7 +35,7 @@ export const templatesList = Object.entries(templateFiles).map(([path, module]) 
 
     return {
         id: tplId,
-        name: t(`dialog.templates.${tplId}`) || data.meta?.name || tplId,
+        name: TEMPLATE_NAMES[tplId] || data.meta?.name || tplId,
         image: data.meta?.image || '/thumbnails/templates/blank.webp'
     };
 });

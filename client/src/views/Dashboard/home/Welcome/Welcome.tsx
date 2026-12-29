@@ -1,22 +1,14 @@
 import { useState } from "react";
-import { useTranslation } from "../../../../i18n/useTranslation";
+import {
+    WELCOME_GUIDE,
+    WELCOME_SECTIONS,
+    type GuideSection,
+    type GuideSubSection,
+} from "../../../../constants/welcomeGuide";
 import './Welcome.scss'
 
-interface SectionProps
+const Section = ({ section }: { section: GuideSection }) =>
 {
-    code: string;
-    children: React.ReactNode;
-};
-
-interface SubSectionProps
-{
-    code: string;
-};
-
-const Section = ({code, children}: SectionProps) =>
-{
-    const { t } = useTranslation();
-
     const [isOpen, setIsOpen] = useState(false);
     const handleSection = () => setIsOpen(!isOpen);
 
@@ -29,15 +21,17 @@ const Section = ({code, children}: SectionProps) =>
                 onClick={handleSection}
                 aria-expanded={isOpen}
             >
-                <h3>{t(`welcome.${code}.title`)}</h3>
+                <h3>{section.title}</h3>
                 <span className="arrow" aria-hidden="true">▼</span>
             </button>
             {/* Content */}
             {isOpen && (
             <div className="section-body">
-                <p className="section-intro">{t(`welcome.${code}.intro`)}</p>
+                <p className="section-intro">{section.intro}</p>
                 <div className="sub-list">
-                    {children}
+                    {section.subsections.map((sub) => (
+                        <SubSection key={sub.title} subsection={sub} />
+                    ))}
                 </div>
             </div>
             )}
@@ -45,17 +39,15 @@ const Section = ({code, children}: SectionProps) =>
     );
 };
 
-const SubSection = ({code}: SubSectionProps) =>
+const SubSection = ({ subsection }: { subsection: GuideSubSection }) =>
 {
-    const { t, tList } = useTranslation();
-
-    const content = tList(`welcome.${code}.paragraphs`);
-    
     return (
         <div className="sub">
-            <h4>{t(`welcome.${code}.title`)}</h4>
+            <h4>{subsection.title}</h4>
             <ul>
-                {content.map((p, index) => ( <li key={index}><p>{p}</p></li> ))}
+                {subsection.paragraphs.map((p, index) => (
+                    <li key={index}><p>{p}</p></li>
+                ))}
             </ul>
         </div>
     );
@@ -63,45 +55,21 @@ const SubSection = ({code}: SubSectionProps) =>
 
 const WelcomeView = () =>
 {
-    const { t } = useTranslation();
-
-    const sectionsInfo =
-    [
-        { code: 'home', sections: ['updates', 'stats']},
-        { code: 'general', sections: ['website', 'config', 'lang']},
-        { code: 'colors', sections: ['list', 'add']},
-        { code: 'typo', sections: ['list', 'add']},
-        { code: 'media', sections: ['gallery', 'add', 'add2']},
-        { code: 'icons', sections: ['gallery', 'add', 'add2']},
-        { code: 'pages', sections: ['list', 'add']},
-        { code: 'layouts', sections: ['list', 'add']},
-        { code: 'components', sections: ['list', 'add']},
-        { code: 'forms', sections: ['list', 'add']},
-        { code: 'project', sections: ['export', 'import']}
-    ]
-
     return (
     <div id="welcome">
         <header id="welcome-header">
-            <h1>{t('welcome.title')}</h1>
-            <p className="welcome-intro">{t('welcome.intro')}</p>
+            <h1>{WELCOME_GUIDE.title}</h1>
+            <p className="welcome-intro">{WELCOME_GUIDE.intro}</p>
         </header>
         <section id="guide">
             <div className="guide-header">
-                <h2>{t('welcome.guide_title')}</h2>
-                <p>{t('welcome.guide_content')}</p>
+                <h2>{WELCOME_GUIDE.guideTitle}</h2>
+                <p>{WELCOME_GUIDE.guideSubtitle}</p>
             </div>
 
             <div className="guide-list">
-                {sectionsInfo.map((section) => (
-                    <Section key={section.code} code={section.code}>
-                        {section.sections.map((item, index) => (
-                            <SubSection
-                                key={index} 
-                                code={`${section.code}.${item}`}
-                            />
-                        ))}
-                    </Section>
+                {WELCOME_SECTIONS.map((section) => (
+                    <Section key={section.id} section={section} />
                 ))}
             </div>
         </section>

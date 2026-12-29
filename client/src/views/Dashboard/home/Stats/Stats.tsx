@@ -1,4 +1,3 @@
-import { useTranslation } from '../../../../i18n/useTranslation';
 import { getLogin } from '../../../../store/utils/auth';
 import { useAppStore } from '../../../../store/useAppStore';
 import { useShallow } from 'zustand/shallow';
@@ -31,6 +30,7 @@ interface ItemProps
 {
     title: string;
     value: string;
+    capitalize?: boolean;
 };
 
 interface HourProps
@@ -40,14 +40,14 @@ interface HourProps
     text: string;
 }
 
-const ItemCard = ({title, value}: ItemProps) =>
+const ItemCard = ({title, value, capitalize = true}: ItemProps) =>
 {
     if (!value || value == "0 / 0") value = "-";
 
     return (
     <div className='stat-item'>
         <p>{title}</p>
-        <p className='capitalize'>{value}</p>
+        <p className={capitalize ? 'capitalize' : ""}>{value}</p>
     </div>
     );
 };
@@ -84,17 +84,13 @@ const StatCard = ({title, action, children}: CardProps) =>
 
 const StatsView = () =>
 {
-    const { t } = useTranslation();
     const login = getLogin();
     const [showHour, setShowHour] = useState(false)
-
-    // Prefix of t()
-    const p: string = "stats";
 
     // Project Stats
     const { name, tpl, version, created, last, exp, save } = useAppStore(useShallow((state) => (
     {
-        name: state.website.name,
+        name: state.config.name,
         tpl: state.website.template,
         version: state.website.version,
         created: cleanDate(state.website.creation, showHour),
@@ -134,56 +130,56 @@ const StatsView = () =>
     return (
     <div id="stats">
         {/* Title */}
-        <TitleSection title={t(`${p}.title`)} />
+        <TitleSection title="Website data" />
         {/* General */}
-        <StatCard title={t(`${p}.general`)}>
-            <ItemCard title={t(`${p}.name`)} value={name}/>
-            <ItemCard title={t(`${p}.tpl`)} value={tpl}/>
-            <ItemCard title={t(`${p}.version`)} value={version}/>
+        <StatCard title="General">
+            <ItemCard title="Project name" value={name} capitalize={false}/>
+            <ItemCard title="Base template" value={tpl}/>
+            <ItemCard title="Project version" value={version}/>
         </StatCard>
-        {/* Cuotas */}
-        <StatCard title={t(`${p}.quote`)}>
-            <ItemCard title={t(`${p}.pages`)} value={c(np, pl)} />
-            <ItemCard title={t(`${p}.lay`)} value={c(nl, ll)} />
-            <ItemCard title={t(`${p}.comp`)} value={c(nc, cl)} />
-            <ItemCard title={t(`${p}.form`)} value={c(nf, fl)} />
-            <ItemCard title={t(`${p}.col`)} value={c(nco, co)} />
-            <ItemCard title={t(`${p}.txt`)} value={c(nt, tl)} />
-            <ItemCard title={t(`${p}.img`)} value={c(ni, il)} />
-            <ItemCard title={t(`${p}.icon`)} value={c(nic, ic)} />
-            <ItemCard title={t(`${p}.lang`)} value={c(lg, lgl)} />
+        {/* Quotas */}
+        <StatCard title="Project quotas (created / max)">
+            <ItemCard title="Pages" value={c(np, pl)} />
+            <ItemCard title="Layouts" value={c(nl, ll)} />
+            <ItemCard title="Components" value={c(nc, cl)} />
+            <ItemCard title="Forms" value={c(nf, fl)} />
+            <ItemCard title="Colors" value={c(nco, co)} />
+            <ItemCard title="Typography" value={c(nt, tl)} />
+            <ItemCard title="Images" value={c(ni, il)} />
+            <ItemCard title="Icons" value={c(nic, ic)} />
+            <ItemCard title="Languages" value={c(lg, lgl)} />
         </StatCard>
-        {/* Uso */}
-        <StatCard title={t(`${p}.use`)}>
-            <ItemCard title={t(`${p}.lay`)} value={c(ul, nl)} />
-            <ItemCard title={t(`${p}.comp`)} value={c(uc, nc)} />
-            <ItemCard title={t(`${p}.form`)} value={c(uf, nf)} />
-            <ItemCard title={t(`${p}.col`)} value={c(uco, nco)} />
-            <ItemCard title={t(`${p}.txt`)} value={c(ut, nt)} />
-            <ItemCard title={t(`${p}.img`)} value={c(ui, ni)} />
-            <ItemCard title={t(`${p}.icon`)} value={c(uic, nic)}/>
+        {/* Usage */}
+        <StatCard title="Usage & cleanup (used / created)">
+            <ItemCard title="Layouts" value={c(ul, nl)} />
+            <ItemCard title="Components" value={c(uc, nc)} />
+            <ItemCard title="Forms" value={c(uf, nf)} />
+            <ItemCard title="Colors" value={c(uco, nco)} />
+            <ItemCard title="Typography" value={c(ut, nt)} />
+            <ItemCard title="Images" value={c(ui, ni)} />
+            <ItemCard title="Icons" value={c(uic, nic)}/>
             <ItemCard
-                title={t(`${p}.tot`)}
+                title="Unused elements"
                 value={c(totalUses, total)}
             />
         </StatCard>
         {/* State data */}
         <StatCard
-            title={t(`${p}.state`)}
+            title="Activity & status"
             action=
             {
                 <ToggleHour 
                     hour={showHour}
                     onChange={handleHours}
-                    text={t(`${p}.hour`)}
+                    text="Show hours and minutes"
                 />
             }
         >
-            <ItemCard title={t(`${p}.start`)} value={created}/>
-            <ItemCard title={t(`${p}.upd`)} value={last}/>
-            <ItemCard title={t(`${p}.exp`)} value={exp}/>
+            <ItemCard title="Created at" value={created}/>
+            <ItemCard title="Updated at" value={last}/>
+            <ItemCard title="Exported at" value={exp}/>
             {login &&
-                <ItemCard title={t(`${p}.save`)} value={save}/>}
+                <ItemCard title="Saved at" value={save}/>}
         </StatCard>
     </div>
     );

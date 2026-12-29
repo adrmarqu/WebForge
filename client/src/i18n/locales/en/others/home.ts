@@ -1,5 +1,0 @@
-/* Home*/
-export const home =
-{
-    
-};

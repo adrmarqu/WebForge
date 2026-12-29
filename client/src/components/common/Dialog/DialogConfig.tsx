@@ -1,4 +1,3 @@
-import { useTranslation } from "../../../i18n/useTranslation";
 import { useRef, useEffect } from "react";
 import Button from "../Button/Button";
 import DividerTitle from "../DividerTitle/DividerTitle";
@@ -14,8 +13,6 @@ interface DialogConfigProps
 
 const DialogConfig = ({children, isOpen, onCancel, onDownload, title}: DialogConfigProps) =>
 {
-    const { t } = useTranslation();
-
     const dialogRef = useRef<HTMLDialogElement>(null);
     
         useEffect(() =>
@@ -33,10 +30,10 @@ const DialogConfig = ({children, isOpen, onCancel, onDownload, title}: DialogCon
             {children}
             <div>
                 <Button onClick={onCancel} variant="secondary">
-                    {t('btn.cancel')}
+                    Cancel
                 </Button>
                 <Button onClick={onDownload} variant="primary">
-                    {t('btn.download')}
+                    Download
                 </Button>
             </div>
         </dialog>

@@ -1,5 +1,0 @@
-/* Login */
-export const login =
-{
-
-};

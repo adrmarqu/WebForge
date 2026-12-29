@@ -16,6 +16,14 @@ export interface TypoState
     weight: number;
 }
 
+export interface MultipleNumber
+{
+    top: NumberType;
+    right: NumberType;
+    bottom: NumberType;
+    left: NumberType;
+}
+
 export interface WebConfig
 {
     name: string;
@@ -23,7 +31,7 @@ export interface WebConfig
     sufix?: string;
 
     max_width?: NumberType;
-    padding: NumberType;
+    padding: MultipleNumber;
     bg?: string;
     typo_primary?: TypoState;
     typo_secondary?: TypoState;

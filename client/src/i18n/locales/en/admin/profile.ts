@@ -1,5 +1,0 @@
-/* Profile */
-export const profile =
-{
-
-};
