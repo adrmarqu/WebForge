@@ -1,20 +1,23 @@
-import './Icon.scss';
+export type IconSize = "sm" | "md" | "lg";
 
 interface IconProps
 {
     src: string;
-    alt?: string;
-    size?: "sm" | "md" | "lg";
-};
+    alt: string;
+    title?: string;
+    size?: IconSize;
+}
 
-const Icon = ({src, alt = "Logo", size = "md"}: IconProps) =>
+function Icon({src, alt, title = alt, size = "md"}: IconProps)
 {
-    return <img
-                src={src} 
-                alt={alt} 
-                title={alt}
-                className={`app-icon ${size}`}
-            />;
-};
+    return (
+        <img
+            className={size}
+            src={src}
+            alt={alt}
+            title={title}
+        />
+    );
+}
 
 export default Icon;

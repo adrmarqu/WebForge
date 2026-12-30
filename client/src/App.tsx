@@ -1,11 +1,17 @@
-import './App.scss'
+import { RouterProvider } from "react-router-dom";
+import { Toaster } from "sonner";
+import { router } from './router/router.tsx';
 
-import { router } from './router';
-import { RouterProvider } from 'react-router-dom';
+import './App.scss';
 
-const App = () =>
+function App()
 {
-    return <RouterProvider router={router}/>
+    return (
+        <>
+            <Toaster position="bottom-right" richColors />
+            <RouterProvider router={router} />
+        </>
+    );
 }
 
 export default App
