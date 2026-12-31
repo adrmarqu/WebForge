@@ -43,7 +43,6 @@ export const RELATIVE =
     END: `download-project`,
     EXPORT: `export`,
     IMPORT: `import`,
-    UPLOAD: `upload`,
     RESET: `change-template`
 };
 
@@ -74,8 +73,16 @@ const EXCLUDED_PANEL_ROUTES = new Set<string>(
     PATH.PANEL.END,
     PATH.PANEL.EXPORT,
     PATH.PANEL.IMPORT,
-    PATH.PANEL.UPLOAD,
-    PATH.PANEL.RESET
+    PATH.PANEL.RESET,
+    PATH.PANEL.ADMIN.PROFILE,
+    PATH.PANEL.ADMIN.TPL,
+    PATH.PANEL.ADMIN.PAGE,
+    PATH.PANEL.ADMIN.COMPONENT,
+    PATH.PANEL.ADMIN.FORM,
+    PATH.PANEL.ADMIN.MEDIA,
+    PATH.PANEL.ADMIN.ICON,
+    PATH.PANEL.ADMIN.COLOR,
+    PATH.PANEL.ADMIN.TYPO
 ]);
 
 /* Routes that zustand will save */

@@ -21,3 +21,5 @@ export const useAuthStore = create<AuthState>()(persist(
     }),
     { name: 'webforge-auth' }
 ));
+
+export const getLogin = (): string | null => useAuthStore(state => state.user) || "a";

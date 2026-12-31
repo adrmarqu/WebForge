@@ -1,0 +1,42 @@
+$size-sm: 25px;
+$size-md: 40px;
+$size-lg: 100px;
+
+$text-icon-gap: 7px;
+
+.icon
+{
+    object-fit: cover;
+
+    &.sm
+    {
+        width: $size-sm;
+        height: $size-sm;
+    }
+
+    &.md
+    {
+        width: $size-md;
+        height: $size-md;
+    }
+
+    &.lg
+    {
+        width: $size-lg;
+        height: $size-lg;
+    }
+}
+
+.text-icon
+{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: $text-icon-gap;
+    transition: all 0.3s ease;
+}
+
+.text-icon:hover
+{
+    color: var(--text-header-hover);
+}

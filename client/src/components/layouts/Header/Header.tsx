@@ -25,21 +25,23 @@ function Header({children, link, linkLabel, dropLabel, items = [], src, alt, tit
 {
     return (
     <header>
-        {/* Logo */}
-        <Link href={PATH.PANEL.WELCOME}>
-            <Icon src="/favicon.png" alt="Dashboard Home" />
-        </Link>
-
-        {/* Link with icon */}
-        {link && linkLabel && src && alt &&
-            <Link href={link}>
-                <TextIcon src={src} alt={alt} title={title}>
-                    {linkLabel}
-                </TextIcon>
+        <div id="header-left">
+            {/* Logo */}
+            <Link to={PATH.PANEL.WELCOME}>
+                <Icon src="/favicon.png" alt="Dashboard Home" size='sm' />
             </Link>
-        }
-        {/* Link without icon */}
-        {link && linkLabel && !src && <Link href={link}>{linkLabel}</Link>}
+
+            {/* Link with icon */}
+            {link && linkLabel && src && alt &&
+                <Link to={link}>
+                    <TextIcon src={src} alt={alt} title={title} name={linkLabel} size='sm'>
+                        {linkLabel}
+                    </TextIcon>
+                </Link>
+            }
+            {/* Link without icon */}
+            {link && linkLabel && !src && <Link to={link}>{linkLabel}</Link>}
+        </div>
 
         {/* Central object */}
         {children}

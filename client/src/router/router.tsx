@@ -60,7 +60,6 @@ export const router =  createBrowserRouter(
                 { path: RELATIVE.END, element: <ErrorView /> },
                 { path: RELATIVE.EXPORT, element: <ErrorView /> },
                 { path: RELATIVE.IMPORT, element: <ErrorView /> },
-                { path: RELATIVE.UPLOAD, element: <ErrorView /> },
                 { path: RELATIVE.RESET, element: <ErrorView /> },
 
                 {

@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import Btn from "../Btn/Btn";
 import Link from "../Link/Link";
 
+import './Dropdown.scss';
+import '../Btn/Btn.scss';
+
 type DropItemType = "btn" | "link";
 
 export interface ItemProps
@@ -41,18 +44,22 @@ function Dropdown({dropLabel, items}: DropProps)
     const handleDropdown = () => setIsOpen(!isOpen);
 
     return (
-    <div ref={dropRef}>
-        <Btn onClick={handleDropdown}>{dropLabel}</Btn>
+    <div ref={dropRef} className="dropdown">
+        <Btn onClick={handleDropdown} variant="drop-btn btn-inherit">{dropLabel}</Btn>
         {/* List */}
         {isOpen && (
-        <ul>
+        <ul className="drop-list">
             {items.map((item) => (
                 <li key={item.label}>
                     {item.type === "btn" && item.onClick && (
-                        <Btn onClick={item.onClick}>{item.label}</Btn>
+                        <Btn onClick={item.onClick} variant="drop-item">
+                            {item.label}
+                        </Btn>
                     )}
                     {item.type === "link" && item.href && (
-                        <Link href={item.href}>{item.label}</Link>
+                        <Link to={item.href} variant="btn drop-item">
+                            {item.label}
+                        </Link>
                     )}
                 </li>
             ))}

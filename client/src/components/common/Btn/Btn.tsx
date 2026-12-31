@@ -1,3 +1,5 @@
+import './Btn.scss';
+
 type ButtonType = "button" | "reset" | "submit";
 
 interface ButtonProps
@@ -5,12 +7,14 @@ interface ButtonProps
     children: React.ReactNode;
     onClick: () => void;
     type?: ButtonType;
+    variant?: string;
 }
 
-function Btn({children, onClick, type = "button"}: ButtonProps)
+function Btn({children, onClick, type = "button", variant = ""}: ButtonProps)
 {
     return (
-    <button 
+    <button
+        className={`btn ${variant}`}
         onClick={onClick}
         type={type}
     >

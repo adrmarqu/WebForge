@@ -1,3 +1,5 @@
+import './Icon.scss';
+
 export type IconSize = "sm" | "md" | "lg";
 
 interface IconProps
@@ -12,7 +14,7 @@ function Icon({src, alt, title = alt, size = "md"}: IconProps)
 {
     return (
         <img
-            className={size}
+            className={`icon ${size}`}
             src={src}
             alt={alt}
             title={title}

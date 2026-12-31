@@ -1,6 +1,74 @@
 :root
 {
+    /*
+    ============================================================ 
+    Background colors
+    ============================================================ */
+
+    // App
+    --bg-app: black;
+    --bg-dropdown: white;
+    --bg-dropdown-hover: #dadada;
+
+    // Header
+    --bg-header: black;
+
+    // Nav
     --bg-nav: #1d2327;
+    --bg-nav-active: #2271b1;
+    --bg-nav-list: #2c3338;
+    --bg-nav-hover: #191e23;
+
+    /*
+    ============================================================ 
+    Text colors
+    ============================================================ */
+
+    // App
+    --text-primary: #1d2327;
+    --text-secondary: #50575e;
+    --text-tertiary: #3c434a;
+    --text-muted: #646970;
+
+    // Header
+    --text-header: #dadada;
+    --text-header-hover: white;
+
+    // Nav
+    --text-nav: #f0f0f1;
+    --text-nav-hover: #72aee6;
+    // Nav list
+    --text-nav-active: #ffffff;
+    --text-nav-sub: rgba(240, 240, 241, 0.7);
+    --text-nav-sub-active: #ffffff;
+
+    /*
+    ============================================================ 
+    Border colors
+    ============================================================ */
+
+    --border-dropdown: rgba(15, 23, 42, 0.12);
+
+    /*
+    ============================================================ 
+    State colors
+    ============================================================ */
+
+    /*
+    ============================================================ 
+    Other colors
+    ============================================================ */
+
+
+    /*
+    ============================================================ 
+    Typography
+    ============================================================ */
+    
+
+
+
+    /* --bg-nav: #1d2327;
     --bg-nav-hover: #191e23;
     --bg-nav-list: #2c3338;
     --bg-nav-active: #2271b1;
@@ -11,26 +79,26 @@
     --text-nav-sub: rgba(240, 240, 241, 0.7);
     --text-nav-sub-active: #ffffff;
 
-    /* Surface & Card */
+    /* Surface & Card 
     --bg-card: #ffffff;
     --bg-card-gradient-end: #f6f8fa;
     --bg-hover-soft: #f6f7f7;
     --bg-sub: #f9fafb;
 
-    /* Borders */
+    /* Borders 
     --border-card: #dcdcde;
     --border-card-hover: #b5bcc2;
     --border-subtle: #f0f0f1;
     --border-sub: #eaecf0;
 
-    /* Text */
+    /* Text 
     --text-primary: #1d2327;
     --text-secondary: #50575e;
     --text-tertiary: #3c434a;
     --text-muted: #646970;
 
-    /* Accent & Shadows */
+    /* Accent & Shadows 
     --accent-soft: #f0f6fc;
     --shadow-card: rgba(0, 0, 0, 0.04);
-    --shadow-accent: rgba(34, 113, 177, 0.08);
+    --shadow-accent: rgba(34, 113, 177, 0.08); */
 }

@@ -1,0 +1,33 @@
+$container-width: 200px;
+
+.dropdown
+{
+    position: relative;
+
+    // Button that handles dropdown
+    .drop-btn:hover { color: var(--text-header-hover); }
+
+    // Content (ul)
+    .drop-list
+    {
+        position: absolute;
+
+        right: -0.5rem;
+
+        background-color: var(--bg-dropdown);
+        border: 1px solid var(--border-dropdown);
+        box-shadow: 0 10px 25px var(--border-dropdown);
+    }
+
+    // Items (link or button)
+    .drop-item
+    {
+        padding: 0.5rem 3rem;
+        color: var(--text-primary);
+    }
+
+    .drop-item:hover
+    {
+        background-color: var(--bg-dropdown-hover);
+    }
+}

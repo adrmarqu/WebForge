@@ -1,3 +1,7 @@
+@use "../components/layouts/Header/Header" as header;
+
+$app-height: calc(100vh - header.$height);
+
 .flex
 {
     display: flex;
@@ -14,3 +18,28 @@
 
 .hidden { display: none; }
 .capitalize { text-transform: capitalize; }
+
+.scroll
+{
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+
+    &.hide
+    {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar { display: none; }
+    }
+}
+
+.total-height { height: $app-height; }
+.width { width: 100%; }
+
+.border
+{
+    border: 2px solid black;
+
+    &.red { border-color: red;}
+    &.blue { border-color: blue;}
+    &.green { border-color: green;}
+}

@@ -1,0 +1,71 @@
+$width: 250px;
+$arrow-size: 0.7rem;
+
+$nav-list-padding: 10px 0 10px 15px;
+$nav-list-gap: 5px;
+
+.nav
+{
+    width: $width;
+
+    background-color: var(--bg-nav);
+    color: var(--text-nav);
+
+    // Section title - button
+    .btn-section:hover
+    {
+        color: var(--text-nav-hover);
+    }
+
+    .btn-section
+    {
+        width: 100%;
+        border-radius: 0;
+
+        color: var(--text-nav);
+
+        display: flex;
+        justify-content: space-between;
+
+        // Current section
+        &.is-active
+        {
+            background-color: var(--bg-nav-active);
+            color: var(--text-nav);
+            cursor: default;
+        }
+        // Arrow
+        .arrow
+        {
+            font-size: $arrow-size;
+            transition: transform 0.2s ease;
+            
+            // Rotate arrow
+            &.open { transform: rotate(180deg); }
+        }
+    }
+
+    // List container
+    .nav-list
+    {
+        padding: $nav-list-padding;
+        background-color: var(--bg-nav-list);
+        display: flex;
+        flex-direction: column;
+        gap: $nav-list-gap;
+    }  
+    
+    // Items
+    .nav-item
+    {
+        color: var(--text-nav-sub);
+
+        &.is-active
+        {
+            color: var(--text-nav-sub-active);
+            cursor: default;
+        }
+    }
+
+    .nav-item:hover { color: var(--text-nav-sub-active) }
+}
